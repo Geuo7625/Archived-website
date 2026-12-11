@@ -1,0 +1,1 @@
+!function(){var a="G-4WWK28KLCK",n=document.createElement("script");function t(){window.dataLayer.push(arguments)}n.async=!0,n.src="https://www.googletagmanager.com/gtag/js?id="+a,document.head.appendChild(n),window.dataLayer=window.dataLayer||[],window.gtag=t,t("js",new Date),t("config",a)}();

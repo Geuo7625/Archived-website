@@ -1,0 +1,30 @@
+{
+  "name": "my-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && node deploy.cjs"
+  },
+  "devDependencies": {
+    "cssnano": "^8.0.4",
+    "html-minifier-terser": "^7.2.0",
+    "javascript-obfuscator": "^5.5.0",
+    "postcss-class-rename": "^1.0.1",
+    "postcss-discard-comments": "^8.0.2",
+    "postcss-obfuscator": "^1.6.1",
+    "scp2": "^0.5.0",
+    "ssh2-sftp-client": "^12.1.1",
+    "terser": "^5.49.0",
+    "vite": "^8.1.1",
+    "vite-plugin-banner": "^0.8.1",
+    "vite-plugin-compression": "^0.5.1",
+    "vite-plugin-html": "^3.2.2",
+    "vite-plugin-html-inject": "^1.1.2",
+    "vite-plugin-minify": "^3.0.0",
+    "vite-plugin-sitemap": "^0.8.2"
+  }
+}

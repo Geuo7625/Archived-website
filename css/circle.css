@@ -1,0 +1,1673 @@
+﻿.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  scroll-padding-bottom: 48px;
+  overflow: visible;
+}
+
+
+/* ---------- 修改：加入 transition，为淡出模糊做准备 ---------- */
+/* ================= 文本滑动+模糊+缩放交替动画 ================= */
+#welcomeText {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+}
+
+.text-slide-layer {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  grid-area: 1 / 1;
+  width: 100%;
+  /* 【修改】：新增 filter(模糊) 的过渡效果 */
+  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+              filter 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+
+/* 旧文字向下滑出：同时变透明、下滑、缩小、变模糊 */
+.text-slide-leave {
+  opacity: 0;
+  /* 【修改】：加入 scale(0.9) 缩小 */
+  transform: translateY(5px);
+  /* 【新增】：加入 4px 的模糊 */
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* 新文字从上方滑入初始状态：从透明、上方、缩小、模糊开始 */
+.text-slide-enter {
+  opacity: 0;
+  /* 【修改】：加入 scale(0.9) 缩小 */
+  transform: translateY(-5px);
+  /* 【新增】：加入 4px 的模糊 */
+  filter: blur(5px);
+  pointer-events: none;
+}
+#welcomeText { 
+  display: grid; 
+  align-items: center; 
+  justify-items: start; 
+} 
+
+.text-slide-layer { 
+  color: var(--text-primary); 
+  font-size: 0.95rem; 
+  grid-area: 1 / 1; 
+  width: 100%; 
+  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+              filter 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
+  opacity: 1; 
+  transform: translateY(0) scale(1); 
+  filter: blur(0px); 
+} 
+
+.text-slide-leave { 
+  opacity: 0; 
+  transform: translateY(5px); 
+  filter: blur(5px); 
+  pointer-events: none; 
+} 
+
+.text-slide-enter { 
+  opacity: 0; 
+  transform: translateY(-5px); 
+  filter: blur(5px); 
+  pointer-events: none; 
+}
+
+
+/* ================= 极简搜索框样式 ================= */
+.search-container {
+  position: relative;
+  max-width: 260px;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.search-container.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  padding: 6px 28px 8px 12px;
+  text-align: left;
+}
+
+.search-input::placeholder {
+  color: inherit;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.search-input:hover::placeholder,
+.search-input:focus::placeholder {
+  opacity: 0.65;
+}
+
+.search-line {
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  width: 60%;
+  height: 1px;
+  background: var(--text-primary);
+  opacity: 0.15;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+.search-input:hover ~ .search-line {
+  width: calc(100% - 12px);
+  opacity: 0.4;
+}
+
+.search-input:focus ~ .search-line {
+  width: calc(100% - 12px);
+  height: 1.5px;
+  opacity: 0.85;
+}
+
+.search-clear {
+  position: absolute;
+  right: 0;
+  top: 45%;
+  transform: translateY(-50%) scale(0.7) rotate(-90deg);
+  opacity: 0;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.search-clear.show {
+  opacity: 0.5;
+  transform: translateY(-50%) scale(1) rotate(0);
+  pointer-events: auto;
+}
+
+.search-clear:hover.show {
+  opacity: 1;
+}
+
+/* 确保动画过程中的卡片层级正确 */
+.friend-card {
+  will-change: transform, opacity;
+}
+
+
+/* ================= 布局重构：多档响应式 Flexbox ================= */ 
+
+.friends-grid { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 20px; 
+  width: 100%; 
+  max-width: 1500px; /* 限制最大宽度，超宽屏时自动居中并留出两侧空间 */
+  margin-top: 24px; 
+  margin-left: auto; /* 配合 auto 实现容器水平居中 */
+  margin-right: auto; 
+  padding-left: 20px; 
+  padding-right: 20px; 
+  box-sizing: border-box; /* 确保 padding 不会撑大容器总宽 */
+  align-items: flex-start; 
+  position: relative; 
+  transition: gap 0.9s cubic-bezier(0.25, 1, 0.3, 1); 
+} 
+
+.friends-grid.applying { 
+  gap: 0px; 
+} 
+
+/* 默认情况（超小屏幕/手机端）：每行 1 个卡片 */ 
+.friend-card, 
+.apply-box { 
+  width: 100%; 
+  box-sizing: border-box;
+} 
+
+/* 平板/小屏：每行 2 个卡片 */ 
+@media (min-width: 600px) { 
+  .friend-card, 
+  .apply-box { 
+    width: calc(50% - 10px); 
+  } 
+} 
+
+/* 中等屏幕：每行 3 个卡片 */ 
+@media (min-width: 860px) { 
+  .friend-card, 
+  .apply-box { 
+    width: calc(33.333% - 13.33px); 
+  } 
+} 
+
+/* 宽屏及超宽屏：每行最多 4 个卡片 */ 
+@media (min-width: 1140px) { 
+  .friend-card, 
+  .apply-box { 
+    width: calc(25% - 15px); 
+  } 
+}
+
+
+
+/* 隐藏其他卡片的高斯模糊出场动画 & 空间物理塌陷 */
+.friends-grid.applying .friend-card {
+  opacity: 0;
+  filter: blur(16px) !important;
+  transform: translateY(15px) scale(0.95) !important;
+  pointer-events: none;
+  width: 0px !important;
+  height: 0px !important;
+  padding: 0px !important;
+  margin: 0px !important;
+  border-width: 0px !important;
+}
+
+.friends-grid.hide-layout .friend-card {
+  display: none;
+}
+
+/* ================= 申请表单外壳 ================= */
+.apply-box {
+  order: -1;
+  position: relative;
+  height: 82px;
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border: 1px solid var(--tag-border-light);
+  border-radius: 24px;
+  overflow: hidden;
+  box-sizing: border-box;
+  animation: apply-box-entrance 0.8s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+  transition:
+    width 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    height 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    filter 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.apply-box:not(.expanded):hover {
+  transform: translateY(-4px) scale(1.04);
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= 容器展开高度与布局 (断点改为 768px) ================= */
+@media (min-width: 1024px) {
+  .apply-box.expanded {
+    width: 100% !important;
+    height: 515px;
+    transform: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apply-box.expanded {
+    width: 100% !important;
+    height: 942px;
+    transform: none;
+  }
+
+  .apply-content-inner {
+    gap: 24px;
+  }
+
+  .apply-left,
+  .apply-right {
+    width: 100%;
+  }
+
+  .apply-right {
+    margin-top: 0; /* 移动端上下堆叠时取消上移 */
+  }
+}
+
+/* ================= SVG 图标深浅色适配与动画 ================= */
+/* 复制图标基础样式 */
+.copy-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted, #888); /* 浅色默认色 */
+  opacity: 0.6;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.md-code:hover .copy-icon {
+  opacity: 1;
+  transform: scale(1.1);
+  color: var(--text-primary, #333); /* 浅色 Hover 色 */
+}
+
+/* 深色模式图标适配 (利用 stroke="currentColor" 自动继承文本颜色) */
+html[data-theme="dark"] .copy-icon {
+  color: #999;
+}
+
+html[data-theme="dark"] .md-code:hover .copy-icon {
+  color: #d0e2ef;
+}
+
+html[data-theme="dark"] .md-download {
+  color: #eef6fc !important; /* 确保下载按钮里的文本和 SVG 在深色模式颜色一致 */
+}
+
+/* 复制成功（打勾状态） */
+.copy-icon.success {
+  color: #1c3f51 !important; /* 浅色模式成功绿 */
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+html[data-theme="dark"] .copy-icon.success {
+  color: var(--text-primary) !important;
+}
+
+/* 动态打勾 SVG 动画 (利用描边偏移实现绘制效果) */
+.check-anim polyline {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: drawCheck 0.9s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes apply-box-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px);
+    filter: blur(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.apply-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* 修改：图标在展开时向左移，同时模糊渐隐 */
+.apply-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  flex-shrink: 0;
+  border: 1px solid rgba(150, 150, 150, 0);
+  box-shadow: 0 0px 12px rgba(0, 0, 0, 0.07);
+  /* 加入透明度和模糊的非线性过渡 */
+  transition:
+    transform 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    filter 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    box-shadow 0.4s;
+}
+
+.apply-box.expanded .apply-icon {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateX(-40px) rotate(180deg);
+  pointer-events: none;
+}
+
+.apply-title-wrapper {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* 修改：标题容器和通用过渡效果 */
+.title-collapsed,
+.title-expanded {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  /* 使用丝滑的非线性动画曲线 */
+  transition:
+    opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    filter 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* 修改：未展开时的“申请友链”标题 */
+.title-collapsed {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(0);
+}
+
+/* 展开时：向左移并模糊消失 */
+.apply-box.expanded .title-collapsed {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateX(-40px);
+  pointer-events: none;
+}
+
+/* 修改：展开后的“欢迎交换...”标题 */
+.title-expanded {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateX(0); /* 初始保持在原位 */
+  pointer-events: none;
+}
+
+/* 展开时：向左移动 64px 抵消 icon 留下的空间，精准靠到卡片左边距 */
+.apply-box.expanded .title-expanded {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(-64px);
+  pointer-events: auto;
+}
+
+/* ================= 申请表单内部容器动画修复 ================= */
+.apply-content {
+  position: absolute;
+  top: 82px;
+  left: 0;
+  width: 100%;
+  padding: 0 24px 24px 24px;
+  box-sizing: border-box;
+  /* 默认收起/隐藏状态：带有下移、透明和 16px 高斯模糊 */
+  opacity: 0;
+  filter: blur(16px);
+  transform: translateY(20px) scale(0.98);
+  pointer-events: none;
+  /* 核心修改：收起时的过渡（淡出 + 模糊，响应速度稍快，防止被容器裁剪） */
+  transition:
+    opacity 0.5s cubic-bezier(0.25, 1, 0.3, 1),
+    filter 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* 展开状态 */
+.apply-box.expanded .apply-content {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  /* 展开时的过渡：延时 0.1s 配合容器展开 */
+  transition:
+    opacity 0.5s cubic-bezier(0.25, 1, 0.3, 1) 0.1s,
+    filter 0.5s cubic-bezier(0.25, 1, 0.3, 1) 0.1s,
+    transform 0.5s cubic-bezier(0.25, 1, 0.3, 1) 0.1s;
+}
+
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--tag-border-light);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+  box-sizing: border-box;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-input:focus {
+  border-color: rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.form-input::placeholder {
+  transition:
+    color 0.4s ease,
+    filter 0.4s ease;
+}
+
+@keyframes input-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+
+  75% {
+    transform: translateX(-6px);
+  }
+}
+
+.form-input.input-error {
+  animation: input-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  border-color: rgba(255, 60, 60, 0.5) !important;
+  background: rgba(255, 60, 60, 0.05) !important;
+  color: #ff3c3c !important;
+}
+
+.form-input.input-error::placeholder {
+  color: #ff3c3c !important;
+  opacity: 0.9;
+  filter: blur(0px);
+}
+
+.form-submit {
+  margin-top: 4px;
+  width: 100%;
+  padding: 10px;
+  background: rgba(28, 63, 81, 0.09);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  border: 1px solid rgba(28, 63, 81, 0.1);
+}
+
+.form-submit:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-submit:active {
+  transform: scale(0.98);
+}
+
+.form-submit.is-loading {
+  pointer-events: none;
+  color: transparent !important;
+  opacity: 0.85;
+}
+
+.form-submit.is-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: button-spin 0.6s linear infinite;
+}
+
+/* 1. 点击外部时的“柔和加深背景色”提醒动画 */
+@keyframes close-btn-deepen {
+  0% {
+    background: rgba(150, 150, 150, 0.1);
+  }
+
+  50% {
+    background: rgba(150, 150, 150, 0.35); /* 柔和加深 */
+  }
+
+  100% {
+    background: rgba(150, 150, 150, 0.1);
+  }
+}
+
+.apply-close-btn.deepen-attention {
+  animation: close-btn-deepen 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* 1. 新增：隐形感应外框（中心点与原按钮完全重合，范围扩大到 140px） */
+.apply-close-wrapper {
+  position: absolute;
+  top: -29px; /* 精确推算：保持按钮位置完全不动 */
+  right: -30px;
+  width: 140px; /* 磁吸感应范围：可按需修改，如 160px */
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: none; /* 默认未展开时不响应鼠标 */
+}
+
+/* 展开后开启鼠标感应 */
+.apply-box.expanded .apply-close-wrapper {
+  pointer-events: auto;
+}
+
+/* 2. 按钮样式微调 (移除 absolute 定位，由外层 wrapper 托管) */
+.apply-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(150, 150, 150, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(-10px);
+  transition:
+    opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    filter 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    background 0.3s ease;
+}
+
+.apply-close-btn:hover {
+  background: rgba(150, 150, 150, 0.22);
+}
+
+.apply-box.expanded .apply-close-btn {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+/* 3. 点击卡片外部提醒动画 */
+@keyframes close-btn-deepen {
+  0%,
+  100% {
+    background: rgba(150, 150, 150, 0.1);
+    transform: scale(1);
+  }
+
+  50% {
+    background: rgba(150, 150, 150, 0.35);
+    transform: scale(1.1);
+  }
+}
+
+.apply-close-btn.deepen-attention {
+  animation: close-btn-deepen 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* ================= 验证层与模糊动画 ================= */
+.apply-left {
+  position: relative;
+}
+
+.apply-form-wrapper {
+  transition:
+    filter 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+  will-change: filter, opacity, transform;
+}
+
+/* 触发验证时的表单模糊状态 */
+.apply-form-wrapper.is-verifying {
+  filter: blur(12px);
+  opacity: 0.35;
+  transform: scale(0.96); /* 增加极其轻微的向后缩放感 */
+  pointer-events: none;
+}
+
+/* 验证覆盖层 */
+.verify-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 重点：全部靠左对齐 */
+  justify-content: center;
+  gap: 16px; /* 间距稍微收紧 */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px);
+  transition:
+    opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+  z-index: 10;
+  padding-left: 40px; /* 给左侧留一点呼吸空间，和下方的验证框对齐 */
+  padding-bottom: 60px; /* ⬅️ 新增：把整个容器内的内容往上顶，数值越大往上抬得越高 */
+}
+
+@media (max-width: 768px) {
+  .verify-overlay {
+    padding-left: 20px;
+  }
+}
+/* 覆盖层激活状态 */
+.verify-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.verify-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.verify-text {
+  font-size: 1.4rem; /* 字号调大 */
+  font-weight: 600;
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+  transition: color 0.7s ease;
+}
+
+.verify-subtext {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+html[data-theme="dark"] .verify-text {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Turnstile 验证框缩放与靠左 (沿用你原本的设定，稍微调整原点) */
+#cf-turnstile-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  transform: scale(1); /* 略微放大一点以适配更大的标题 */
+  transform-origin: left center;
+  margin: 4px 0;
+  width: max-content;
+}
+@media (max-width: 500px) {
+  #cf-turnstile-container {
+    transform: scale(0.9);
+  }
+}
+
+/* 取消按钮样式 */
+.verify-cancel-btn {
+  padding: 8px 24px;
+  background: rgba(28, 63, 81, 0.03);
+  color: var(--text-primary);
+  border: 1px solid rgba(28, 63, 81, 0.2);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 30px;
+}
+
+.verify-cancel-btn:hover {
+  background: rgba(28, 63, 81, 0.07);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.verify-cancel-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+html[data-theme="dark"] .verify-cancel-btn {
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #d0e2ef;
+}
+
+html[data-theme="dark"] .verify-cancel-btn:hover {
+  background: var(--glass-bg);
+}
+
+/* ================= 传统友链卡片 (重构为展开式) ================= */
+.friend-card {
+  display: flex;
+  flex-direction: column; /* 改为垂直排列 */
+  align-items: stretch; /* 铺满宽度 */
+  height: 82px; /* 固定的收起高度 */
+  box-sizing: border-box;
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border: 1px solid var(--tag-border-light);
+  border-radius: 24px;
+  padding: 0 24px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-20px);
+  filter: blur(8px);
+  cursor: pointer; /* 指针变成可点击的微交互 */
+  will-change: transform, opacity, filter, height;
+  /* 注入非线性丝滑过渡，加入 height */
+  transition:
+    height 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+    filter 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.25, 1, 0.3, 1),
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    width 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    padding 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    margin 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    border-width 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.friend-card.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* 仅在未展开 且 未处于“禁止 hover 状态”时 允许轻微放大 */
+.friend-card:not(.expanded):not(.no-hover):hover {
+  transform: translateY(-2px) scale(1.02);
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* --- 展开后的状态 --- */
+.friend-card.expanded {
+  height: 195px; /* 展开后的高度，恰好容纳详细信息和底边距 */
+  transform: translateY(-6px); /* 略微向上漂浮，不发生横向膨胀挤压容器 */
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.6);
+  background: var(--card-bg);
+  z-index: 10;
+  cursor: default;
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+}
+
+/* --- 新增：卡片展开时的网格模糊逻辑 --- */
+.friends-grid.card-expanding .friend-card:not(.expanded),
+.friends-grid.card-expanding .apply-box {
+  filter: blur(8px) !important;
+  opacity: 0.6;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+/* --- 顶部基础信息层 --- */
+.friend-card-top {
+  display: flex;
+  align-items: center;
+  height: 82px; /* 和卡片原始高度一致，完美锁定位置 */
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* --- 跳转按钮 (右上角划入) --- */
+.friend-jump-btn {
+  margin-left: auto;
+  width: 0; /* 收起时宽度为 0 */
+  height: 36px;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateX(10px) rotate(-15deg);
+  /* 关键是这里：width 也要参与过渡 */
+  transition:
+    opacity 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+    width 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+    /* ← 新增 */ background-color 0.2s ease,
+    border-color 0.2s ease;
+  flex-shrink: 0;
+  text-decoration: none;
+  will-change: transform;
+  overflow: hidden; /* ← 关键：宽度为0时裁剪内部SVG */
+}
+
+.friend-card.expanded .friend-jump-btn {
+  opacity: 1;
+  width: 36px; /* 展开时宽度变为 36px */
+  transform: translateX(0) rotate(0deg);
+  background: rgba(28, 63, 81, 0.08);
+  border-color: rgba(28, 63, 81, 0.2);
+}
+
+.friend-jump-btn:hover {
+  background: rgba(28, 63, 81, 0.15);
+  /* 【修改 2】：彻底移除 transform: scale(1.1) !important; */
+}
+
+/* --- 底部详细信息层 --- */
+.friend-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(15px); /* 内容从下方渐显飘入 */
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.friend-card.expanded .friend-card-details {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0.1s; /* 略微滞后，增加层次感 */
+}
+
+.detail-url {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.5);
+  padding: 6px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* 长域名自动打点省略 */
+}
+
+.detail-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* 限制2行，保证卡片高度统一 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 1. 头像框：确保加上 position: relative 作为坐标基准 */
+.friend-avatar {
+  position: relative; /* 关键：锁定绝对定位的基准点 */
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--glass-bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+  overflow: visible; /* 允许圆角外显示绿点 */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* 2. 图片单独设置圆角 */
+.friend-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* 3. 在线绿点（#6DC35D） */
+.friend-status-dot.online {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #6dc35d;
+  border: 0.5px solid var(--card-bg, #ffffff);
+  z-index: 2;
+  transition: border-color 1.4s ease;
+}
+
+/* 深色模式边框适配 */
+[data-theme="dark"] .friend-status-dot.online,
+.dark .friend-status-dot.online {
+  border-color: var(--card-bg-dark, #1f2937);
+}
+
+.friend-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.friend-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.friend-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ================= 专门追加深色模式适配 ================= */
+
+html[data-theme="dark"] .friend-avatar,
+html[data-theme="dark"] .apply-icon {
+  background: var(--glass-bg) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+html[data-theme="dark"] .friend-card.expanded {
+  background: var(--glass-bg) !important;
+  border-color: rgba(127, 192, 224, 0.3) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .friend-jump-btn {
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #999;
+}
+
+html[data-theme="dark"] .friend-card.expanded .friend-jump-btn {
+  background: rgba(127, 192, 224, 0.1);
+  border-color: rgba(127, 192, 224, 0.25);
+  color: #7fc0e0;
+}
+
+html[data-theme="dark"] .friend-jump-btn:hover {
+  background: rgba(127, 192, 224, 0.2) !important;
+  color: #fff;
+}
+
+html[data-theme="dark"] .detail-url {
+  background: var(--glass-bg-dark-h);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #d0e2ef;
+}
+
+html[data-theme="dark"] .detail-desc {
+  color: #aaa;
+}
+
+/* ================= 内部排布：利用 flex-wrap 实现动态丝滑过渡 ================= */
+.apply-content-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  width: 100%;
+}
+
+.apply-left {
+  width: calc(40% - 16px);
+  transition: width 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* ================= 右侧内容整体上移 & 布局优化 ================= */
+.apply-right {
+  width: calc(60% - 16px);
+  transition: width 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* 稍微收紧垂直间距 */
+  margin-top: -0px; /* 右侧整体向上微调 */
+}
+
+@media (max-width: 1024px) {
+  .apply-content-inner {
+    gap: 24px;
+  }
+
+  .apply-left,
+  .apply-right {
+    width: 100%;
+  }
+
+  .apply-right {
+    margin-top: 0; /* 手机端上下堆叠时取消上移 */
+  }
+}
+
+/* ================= 右侧 Markdown 本站信息样式 ================= */
+.site-info {
+  font-family: inherit;
+}
+
+.md-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.md-h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted, #777);
+  letter-spacing: 0.6px;
+}
+
+html[data-theme="dark"] .md-h3 {
+  color: #999;
+}
+
+/* ==========================================
+   代码块容器（grid 保证按钮不挤压）
+   ========================================== */
+.md-code {
+  position: relative;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--tag-border-light);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto; /* 代码区自适应，按钮固定宽度 */
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  max-width: 100%; /* 防止容器溢出父级 */
+  overflow: hidden; /* 隐藏容器自身的溢出，让滚动发生在内部 */
+}
+
+.md-code:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="dark"] .md-code {
+  background: var(--glass-bg-dark-h);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .md-code:hover {
+  background: rgba(0, 0, 0, 0.55);
+  border-color: rgba(127, 192, 224, 0.3);
+}
+
+/* ==========================================
+   滚动包装层（真正滚动的区域）
+   ========================================== */
+.md-code-scroll {
+  min-width: 0; /* 允许在 grid 中收缩 */
+  overflow-x: auto; /* 内容超出时横向滚动 */
+  display: block;
+  /* 滚动条样式 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+/* 覆盖全局滚动条隐藏，确保这个区域的滚动条可见 */
+.md-code-scroll::-webkit-scrollbar {
+  display: block;
+  height: 4px;
+}
+
+.md-code-scroll::-webkit-scrollbar-thumb {
+  background: var(--glass-bg-dark-h);
+  border-radius: 3px;
+}
+
+html[data-theme="dark"] .md-code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================
+   内部 code 标签（只需强制不换行）
+   ========================================== */
+.md-code-scroll code {
+  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: nowrap; /* 禁止换行，让内容自然溢出到父级滚动容器 */
+  display: inline-block; /* 保持行内块，宽度由内容撑开 */
+  padding-bottom: 2px;
+}
+
+/* ==========================================
+   复制图标（保持原有样式即可）
+   ========================================== */
+.copy-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.copy-icon:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   头像代码块 + 下载按钮容器
+   ========================================== */
+.avatar-code-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.avatar-code-wrapper .md-code {
+  flex: 1;
+  min-width: 0;
+}
+
+.avatar-code-wrapper .md-download {
+  margin-top: 0;
+  padding: 0 12px;
+  height: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  box-sizing: border-box;
+}
+
+/* 通用下载按钮 */
+.md-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(28, 63, 81, 0.06);
+  border: 1px solid rgba(28, 63, 81, 0.1);
+  transition: all 0.3s ease;
+  font-weight: 500;
+  justify-content: center;
+}
+
+.md-download:hover {
+  background: rgba(28, 63, 81, 0.12);
+}
+
+html[data-theme="dark"] .md-download {
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .md-download:hover {
+  background: var(--glass-bg);
+}
+
+/* 深色模式手动强制 */
+html[data-theme="dark"] .friend-card,
+html[data-theme="dark"] .apply-box {
+  background: var(--glass-bg) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-theme="dark"] .friend-card:hover,
+html[data-theme="dark"] .apply-box:not(.expanded):hover {
+  background: var(--glass-bg) !important;
+  border-color: rgba(127, 192, 224, 0.2) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .form-input {
+  background: var(--glass-bg-dark-h) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #d0e2ef !important;
+}
+
+html[data-theme="dark"] .form-input:focus {
+  border-color: rgba(127, 192, 224, 0.4) !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme="dark"] .form-submit {
+  background: var(--glass-bg) !important;
+  color: #eef6fc !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-theme="dark"] .form-submit:hover {
+  background: var(--glass-bg) !important;
+}
+
+html[data-theme="dark"] .form-submit.is-loading::after {
+  border: 2px solid rgba(255, 255, 255, 0.1) !important;
+  border-top-color: #7fc0e0 !important;
+}
+
+@keyframes button-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 移动端响应式 */
+@media (max-width: 1024px) {
+  .friends-grid {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  /* 仅在未展开 且 未处于“禁止 hover 状态”时 允许轻微放大 */
+  .friend-card:hover {
+    transform: none !important;
+  }
+  .apply-box:not(.expanded):hover {
+    transform: none !important;
+  }
+
+  .text-content {
+    margin-top: 8px;
+  }
+}
+/* ==========================================
+   分段滑动控制器 & 面板切换动画
+   ========================================== */
+
+/* --- 分段控制器主体 --- */
+.segmented-control {
+  position: relative;
+  z-index: 30 !important; /* 提升层级，避免被上方元素遮挡 */
+  display: flex;
+  background: var(--glass-bg-dark);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  padding: 3px;
+  margin-bottom: 0px;
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  user-select: none;
+}
+
+html[data-theme="dark"] .segmented-control {
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --- 分段按钮 --- */
+.segmented-btn {
+  position: relative;
+  z-index: 31 !important; /* 置于滑块上方，确保可点击 */
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 12px; /* 扩大点击区域 */
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted, #777);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  text-align: center;
+  outline: none;
+  pointer-events: auto !important; /* 保证按钮不受父级穿透影响 */
+}
+
+.segmented-btn.active {
+  color: var(--text-primary, #333);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .segmented-btn.active {
+  color: #eef6fc;
+}
+
+/* --- 非线性贝塞尔滑动浮块（不拦截点击） --- */
+.segmented-glider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+  pointer-events: none !important; /* 点击穿透，由按钮处理 */
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+html[data-theme="dark"] .segmented-glider {
+  background: var(--glass-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 滑块位移 */
+.segmented-control[data-tab="notice"] ~ .panels-container .segmented-glider,
+.segmented-control.glider-right .segmented-glider {
+  transform: translateX(100%);
+}
+
+/* ==========================================
+   面板叠加容器 & 滑动淡入淡出动画
+   ========================================== */
+.panels-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  width: 100%;
+}
+
+.panel-slide {
+  grid-area: 1 / 1;
+  width: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* 动画基础属性 */
+  transition:
+    transform 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+    filter 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+    visibility 0.45s;
+  will-change: transform, opacity, filter;
+  /* 字体渲染优化 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 统一微型滚动条 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+.panel-slide::-webkit-scrollbar {
+  width: 4px;
+}
+
+.panel-slide::-webkit-scrollbar-thumb {
+  background: var(--glass-bg-dark-h);
+  border-radius: 3px;
+}
+
+html[data-theme="dark"] .panel-slide::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- 激活本站面板 --- */
+.panels-container[data-active-tab="site"] .site-panel {
+  transform: none !important; /* 移除位移，避免字体模糊 */
+  opacity: 1;
+  filter: none !important; /* 清除模糊，释放 GPU 纹理 */
+  pointer-events: auto;
+  visibility: visible;
+  will-change: auto;
+}
+
+.panels-container[data-active-tab="site"] .notice-panel {
+  transform: translateX(35px);
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* --- 激活须知面板 --- */
+.panels-container[data-active-tab="notice"] .site-panel {
+  transform: translateX(-35px);
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.panels-container[data-active-tab="notice"] .notice-panel {
+  transform: none !important;
+  opacity: 1;
+  filter: none !important;
+  pointer-events: auto;
+  visibility: visible;
+  will-change: auto;
+}
+
+/* ==========================================
+   Markdown 须知面板样式
+   ========================================== */
+.notice-content {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  padding: 2px 4px 8px 0;
+}
+
+.notice-content h1,
+.notice-content h2,
+.notice-content h3 {
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.notice-content h1 {
+  font-size: 1.1rem;
+}
+
+.notice-content h2 {
+  font-size: 1rem;
+}
+
+.notice-content h3 {
+  font-size: 0.9rem;
+}
+
+#noticeContent a[href^="mailto:"] {
+    color: inherit;
+}
+
+.notice-content strong,
+.notice-content b {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.notice-content p {
+  margin: 0 0 10px 0;
+  color: var(--text-muted, #666);
+}
+
+html[data-theme="dark"] .notice-content p {
+  color: #aaa;
+}
+
+.notice-content ul {
+  margin: 0 0 10px 0;
+  padding-left: 18px;
+  color: var(--text-muted, #666);
+}
+
+html[data-theme="dark"] .notice-content ul {
+  color: #aaa;
+}
+
+.notice-content li {
+  margin-bottom: 4px;
+}
+
+/* ==========================================
+   辅助修复：关闭外层隐形盒的点击拦截，
+   保证右侧面板可正常交互
+   ========================================== */
+.apply-close-wrapper {
+  pointer-events: none !important;
+}
+
+.apply-close-btn {
+  pointer-events: auto !important;
+}
+
+.apply-content {
+  position: relative;
+  z-index: 20;
+}
+
+/* ================= 新增：PC端高级脱离文档流展开逻辑 ================= */
+@media (min-width: 03px) {
+  .friend-card.expanded.is-absolute {
+    transform: none !important;
+  }
+
+  /* 绝对定位基类 */
+  .friend-card.is-absolute {
+    position: absolute !important;
+    z-index: 100 !important;
+    margin: 0 !important;
+    transition:
+      top 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+      left 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+      width 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+      height 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+      opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+      filter 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+      background 0.4s ease,
+      box-shadow 0.4s ease,
+      border-color 0.4s ease !important;
+  }
+
+  .friend-card.pc-expanded-state {
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15) !important;
+    z-index: 101 !important;
+  }
+}
+
+html[data-theme="dark"] .friend-card.pc-expanded-state {
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 占位符必须完全继承 .friend-card 的类名，继承媒体查询中的响应式 width: calc(...) */
+.friend-card.friend-card-placeholder {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>404 - Geuo</title>
+    <link rel="icon" href="/image/favicon.svg" type="image/svg+xml" />
+
+<script> 
+    (function () { 
+        const savedTheme = localStorage.getItem('theme') || 'auto'; 
+        if (savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) { 
+            document.documentElement.setAttribute('data-theme', 'dark'); 
+        } 
+    })(); 
+</script>
+
+
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/err.css" />
+    <script type="module" src="/js/nav.js"></script>
+  </head>
+  <body>
+    <!-- INJECT_NAV -->
+
+    <div id="geuoToast" class="geuo-toast"></div>
+
+    <div class="main-container" id="mainContainer">
+      <div class="page-wrapper">
+        <!-- 核心视觉：动态 SVG 404 (已移除黑点) -->
+        <div class="error-svg-container" id="errorSvgContainer">
+          <svg
+            class="error-svg"
+            viewBox="0 0 400 160"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g
+              class="svg-paths"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <!-- 左侧手写 4 -->
+              <path
+                class="draw-path"
+                d="M 112,24
+           C 100,38 82,62 66,84
+           C 56,98 48,108 43,116
+           C 66,118 101,117 139,114"
+              />
+              <path
+                class="draw-path"
+                d="M 105,62
+           C 103,79 99,101 94,119
+           C 92,129 91,137 92,145"
+              />
+
+              <!-- 中间手写 0：瘦长、略微倾斜 -->
+              <path
+                class="draw-path"
+                d="M 203,24
+           C 177,27 168,51 168,83
+           C 168,118 180,142 202,145
+           C 226,147 237,121 237,84
+           C 237,49 229,23 203,24"
+              />
+
+              <!-- 右侧手写 3：上下两段不完全对称 -->
+              <path
+                class="draw-path"
+                d="M 285,31
+           C 302,21 329,22 343,31
+           C 355,39 351,54 340,65
+           C 330,75 315,80 304,82"
+              />
+              <path
+                class="draw-path"
+                d="M 304,82
+           C 320,80 339,83 348,94
+           C 360,109 351,128 337,137
+           C 322,147 297,146 283,137"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div class="message anim-fade delay-title">
+          <div class="msg-title">不可以进去喔..?</div>
+          <div class="msg-desc">这个页面暂时不允许访问</div>
+          <div class="msg-desc">换个地方看看吧</div>
+        </div>
+
+        <!-- 动画挂载回直接子元素，防止父级 transform 破坏 backdrop-filter -->
+        <div class="btn-group">
+          <a href="/" class="back-btn anim-fade delay-btn">返回首页</a>
+          <a href="/space" class="back-btn test-btn anim-fade delay-btn">↗</a>
+        </div>
+
+        <div class="countdown anim-fade delay-countdown">
+          <span class="countdown-num-wrapper" id="countdownWrapper">
+            <span class="countdown-num current">30</span>
+          </span>
+          秒后自动返回首页
+        </div>
+      </div>
+
+      <div class="footer-note" id="footer-container"></div>
+    </div>
+    <script type="module" src="/js/common.js"></script>
+    <script type="module" src="/js/err.js"></script>
+  </body>
+</html>

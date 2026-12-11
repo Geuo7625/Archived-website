@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes" />
+    <title>Message - Geuo</title>
+    <link rel="icon" href="/image/favicon.svg" type="image/svg+xml">
+
+<script> 
+    (function () { 
+        const savedTheme = localStorage.getItem('theme') || 'auto'; 
+        if (savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) { 
+            document.documentElement.setAttribute('data-theme', 'dark'); 
+        } 
+    })(); 
+</script>
+
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/echo.css" />
+    <script type="module" src="/js/nav.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</head>
+<body>
+    <!-- INJECT_NAV -->
+
+    <div id="toast-container"></div>
+
+    <div class="main-container" id="mainContainer">
+
+        <div class="page-wrapper">
+            <!-- 左侧面板区域 -->
+            <div class="left-panel" style="position: relative;">
+                <h1 class="title">Message</h1>
+                <div class="divider" style="margin-bottom: 24px;"></div>
+
+                <!-- 整合所有的输入域为一个卡片 -->
+                <form class="message-form message-card">
+                    <!-- 💡 包裹层：专门用来做模糊与缩小过渡 -->
+                    <div class="message-form-wrapper" id="messageFormWrapper">
+
+                        <div class="input-row">
+                            <input type="text" class="nickname-input" placeholder="留下你的昵称吧~  (选填)" />
+                            <button type="button" class="emoji-toggle-btn" id="emojiToggleBtn">✨</button>
+                        </div>
+
+                        <div class="emoji-picker-wrapper" id="emojiPickerWrapper">
+                            <div class="emoji-picker-container">
+                                <div class="emoji-picker-content" id="emojiPickerContent"></div>
+                            </div>
+                        </div>
+
+                        <div class="card-divider"></div>
+
+                        <div class="textarea-wrapper">
+                            <textarea class="message-input" id="messageInput" placeholder="说点甚么好呢..." maxlength="300"></textarea>
+                            <div class="word-count" id="wordCount">0 / 300</div>
+                        </div>
+
+                        <div class="card-divider"></div>
+
+                        <div class="footer-controls">
+
+                            <!-- 替换原有的复选框区域 -->
+                            <div class="footer-options-container" style="display: flex; flex-direction: column; width: 100%;">
+                                <div class="footer-options-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px; padding: 0 4px;">
+                                    <div class="checkbox-group" style="display: flex; gap: 12px; align-items: center;">
+                                        <!-- 悄悄话：文字在左，✓在右，默认不勾选 -->
+                                        <label class="custom-checkbox-label" id="privateLabel">
+                                            <span class="checkbox-text">悄悄话</span>
+                                            <input type="checkbox" id="isPrivateCheckbox" class="custom-checkbox-input">
+                                            <span class="custom-checkbox-box borderless">
+                                                <svg class="checkbox-icon stroke-only" viewBox="0 0 12 10">
+                                                    <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+                                                </svg>
+                                            </span>
+                                        </label>
+
+                                        <!-- 竖线分隔 -->
+                                        <div class="vertical-divider" id="optionsDivider"></div>
+
+                                        <!-- 显示 IP 归属地 -->
+                                        <label class="custom-checkbox-label" id="ipLabel">
+                                            <span class="checkbox-text">显示我的 IP 归属地</span>
+                                            <input type="checkbox" id="showIpRegionCheckbox" class="custom-checkbox-input">
+                                            <span class="custom-checkbox-box borderless">
+                                                <svg class="checkbox-icon stroke-only" viewBox="0 0 12 10">
+                                                    <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+                                                </svg>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <!-- 帮助问号图标 -->
+                                    <div class="help-toggle-btn" id="helpToggleBtn" title="功能说明">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- 展开的说明面板 -->
+                                <div class="help-panel-wrapper" id="helpPanelWrapper">
+                                    <div class="help-panel-container">
+                                        <div class="help-panel-content">
+                                            <p><strong>悄悄话：</strong>只有Geuo能看到你的留言，不公开展示</p>
+                                            <p id="helpIpText"><strong>显示归属地：</strong>勾选后，你的留言将展示 IP 归属地</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="submit-btn" id="submitBtn" type="button">
+                                <span class="btn-text">就这样</span>
+                                <span class="btn-loader"></span>
+                                <span class="btn-success">提交成功</span>
+                            </button>
+                        </div>
+
+                    </div>
+                    <!-- /.message-form-wrapper 结束 -->
+                </form>
+
+                <!-- 安全验证浮层（独立于卡片，绝对定位覆盖左侧面板） -->
+                <div class="verify-overlay" id="verifyOverlay">
+                    <div class="verify-header">
+                        <div class="verify-text">很快就好…</div>
+                        <div class="verify-subtext">需要验证一下你是不是机器人~</div>
+                    </div>
+
+                    <div id="cf-turnstile-container"></div>
+
+                    <button type="button" class="verify-cancel-btn" id="verifyCancelBtn">取消验证</button>
+                </div>
+                <!-- 验证浮层结束 -->
+            </div>
+
+            <div class="right-panel">
+                <div class="right-header">
+                    <h2 class="title-sm">所有留言 <span id="totalMessageCount" class="message-count-badge"><span class="badge-text"></span></span></h2>
+
+
+                    <div class="action-buttons" style="display: flex; gap: 8px; align-items: center;">
+                        <!-- 新增的滚动环 -->
+                        <div class="scroll-progress-ring" title="滚动进度">
+                            <svg viewBox="0 0 36 36" width="20" height="20">
+                                <circle class="ring-track" cx="18" cy="18" r="11" fill="none" stroke-width="3" stroke="currentColor" style="opacity: 0;"></circle>
+                                <circle class="ring-progress" id="scrollRingProgress" cx="18" cy="18" r="11" fill="none" stroke-width="3" stroke="currentColor" stroke-dasharray="88" stroke-dashoffset="88" stroke-linecap="round" transform="rotate(-90 18 18)"></circle>
+                            </svg>
+                        </div>
+
+
+                        <div class="view-toggle-btn sort-arrow hidden" id="sortToggleBtn" title="切换排序">
+                            <svg class="sort-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s cubic-bezier(0.25, 1, 0.3, 1);">
+                                <path d="M12 5v14"></path>
+                                <path d="M19 12l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+
+                        <div class="view-toggle-btn" id="viewToggleBtn" title="点击切换视图">
+                            <svg id="icon-list" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                            <svg id="icon-bubble" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="display: none;">
+                                <path d="M24,11.247A12.012,12.012,0,1,0,12.017,24H19a5.005,5.005,0,0,0,5-5V11.247ZM22,19a3,3,0,0,1-3,3H12.017a10.041,10.041,0,0,1-7.476-3.343,9.917,9.917,0,0,1-2.476-7.814,10.043,10.043,0,0,1,8.656-8.761A10.564,10.564,0,0,1,12.021,2,9.921,9.921,0,0,1,18.4,4.3,10.041,10.041,0,0,1,22,11.342Z" />
+                                <path d="M8,9h4a1,1,0,0,0,0-2H8A1,1,0,0,0,8,9Z" />
+                                <path d="M16,11H8a1,1,0,0,0,0,2h8a1,1,0,0,0,0-2Z" />
+                                <path d="M16,15H8a1,1,0,0,0,0,2h8a1,1,0,0,0,0-2Z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-container">
+                    <div class="comment-stage view-layer active" id="commentStage"></div>
+                    <div class="list-stage view-layer" id="listStage"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="footer-container"></div>
+    </div>
+
+    <div id="toast-container"></div>
+    <div id="time-tooltip" class="time-tooltip"></div>
+    <script type="module" src="/js/common.js"></script>
+    <script type="module" src="/js/echo.js"></script>
+</body>
+</html>

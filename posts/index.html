@@ -1,0 +1,202 @@
+<!DOCTYPE html> 
+<html lang="zh-CN"> 
+<head> 
+    <meta charset="UTF-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes" /> 
+    <title>Blog - Geuo</title> 
+    <link rel="icon" href="/image/favicon.svg" type="image/svg+xml" /> 
+<script> 
+    (function () { 
+        const savedTheme = localStorage.getItem('theme') || 'auto'; 
+        if (savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) { 
+            document.documentElement.setAttribute('data-theme', 'dark'); 
+        } 
+    })(); 
+</script>
+
+    <link rel="stylesheet" href="/css/common.css" /> 
+    <link rel="stylesheet" href="/css/posts.css" /> 
+    <script type="module" src="/js/nav.js"></script> 
+    <script type="module" src="/js/preview.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script> 
+<!-- ==================== Markdown ==================== -->
+
+<!-- Marked：Markdown 解析器 -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+
+<!-- ==================== Highlight.js ==================== -->
+
+<!-- Highlight.js 样式 -->
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+>
+
+<!-- Highlight.js 核心 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+
+<!-- ==================== KaTeX ==================== -->
+
+<!-- KaTeX 样式 -->
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
+>
+
+<!-- KaTeX 核心 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+
+<!-- KaTeX 自动渲染 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+    mermaid.initialize({
+        startOnLoad: false
+    });
+</script>
+<!-- ==================== 图片 EXIF ==================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
+
+
+<!-- ==================== Fuse.js ==================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
+
+
+<!-- ==================== Pinyin Pro ==================== -->
+
+<script defer src="https://cdn.jsdelivr.net/npm/pinyin-pro/dist/index.js"></script>
+</head> 
+<body> 
+
+    <div id="imageLightbox" class="image-lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content" id="lightboxContent">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="Preview" />
+    </div>
+</div>
+
+    <!-- INJECT_NAV --> 
+
+    <div id="toast-container"></div> 
+    <div class="main-container" id="mainContainer"> 
+        <div class="page-wrapper-posts"> 
+            <div class="blog-layout" id="blogLayout"> 
+                
+                <!-- 左侧：目录列表面板 -->
+                <aside class="list-panel" id="listPanel"> 
+                    
+                    <!-- 新增：返回展开前状态的向右箭头 -->
+                    <div class="back-arrow-container" id="backToListBtn" title="收起文章并返回列表">
+                        <span>收起文章</span>
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+
+                    <!-- 原来的：<div class="loading-placeholder">加载中...</div> 替换为： -->
+<div class="card post-card stats-card" id="statsCard">
+    <div class="stats-inner transition-wrap" id="statsInner">
+        <div class="stats-loading">
+            <span class="stats-loading-text">正在加载文章...</span>
+            <div class="material-progress-bar">
+                <div class="progress-indicator"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                </aside> 
+
+                <!-- 中间：正文内容面板 -->
+                <main class="content-panel" id="contentPanel"> 
+                    <div id="contentWrapper" class="content-wrapper"> 
+                        <div class="empty-state-tip"> 
+                        </div> 
+                    </div> 
+                </main> 
+
+                <!-- 右侧：目录挂件面板 -->
+                <aside class="widget-panel" id="widgetPanel"> 
+                    <div class="widget-card"> 
+                        <div class="toc-header"> 
+                            <span class="toc-title-text">目录</span> 
+                            <div class="mini-ring-wrap" id="backToTopBtn" title="回到顶部"> 
+                                <svg class="mini-ring-svg" width="22" height="22"> 
+                                    <circle class="mini-ring-bg" stroke-width="2.5" fill="transparent" r="8.5" cx="11" cy="11" /> 
+                                    <circle class="mini-ring-fill" id="miniRingFill" stroke-width="2.5" fill="transparent" r="8.5" cx="11" cy="11" /> 
+                                </svg> 
+                            </div> 
+                        </div> 
+                        <div id="tocList" class="toc-list">暂无目录</div> 
+                    </div> 
+                </aside> 
+                
+            </div> 
+        </div> 
+        <div id="footer-container"></div> 
+
+<!-- 移动端专属：悬浮阅读控制面板 --> 
+<div id="mobileFloatMenu" class="mobile-float-menu"> 
+
+    <!-- 唯一共享的阅读进度圆环 (收起时充当图标，展开时平滑移动至操作栏右侧) --> 
+    <div class="mini-ring-wrap float-ring-shared" id="mobileBackToTopBtn" title="回到顶部 / 展开菜单"> 
+        <svg class="mini-ring-svg" width="22" height="22"> 
+            <circle class="mini-ring-bg" stroke-width="2.5" fill="transparent" r="8.5" cx="11" cy="11" /> 
+            <circle class="mini-ring-fill" id="mobileMiniRingFill" stroke-width="2.5" fill="transparent" r="8.5" cx="11" cy="11" /> 
+        </svg> 
+    </div> 
+
+<!-- 展开后的菜单内容 --> 
+<div class="float-expanded-content" id="floatExpandedContent"> 
+    <!-- 头部把手 --> 
+    <div class="float-header" id="floatDragHandle"> 
+        <div class="drag-indicator-bar"></div> 
+        <div class="float-close-btn" id="floatCloseBtn" title="收起面板"> 
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> 
+        </div> 
+    </div> 
+
+    <div class="float-actions"> 
+        <button class="float-action-btn" id="floatBackToListBtn"> 
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 17L7 7M14 7H7v7"/>
+</svg>
+
+            <span style="white-space: nowrap;">返回</span>
+
+        </button> 
+
+        <!-- 新增：深浅色切换按钮 (定位在进度圆环左侧) -->
+        <button class="float-theme-btn" id="floatThemeBtn" aria-label="切换主题模式">
+            <span class="theme-icon-wrap" id="floatThemeIcon"></span>
+        </button>
+    </div> 
+
+    <div class="float-toc-container"> 
+        <div class="float-toc-title">本文目录</div> 
+        <div id="floatTocList" class="float-toc-list custom-scrollbar"></div> 
+    </div> 
+
+    <!-- 缩放控制句柄 --> 
+    <div class="resize-handle handle-bl" id="resizeBL"> 
+        <div class="resize-indicator"></div> 
+    </div> 
+    <div class="resize-handle handle-br" id="resizeBR"> 
+        <div class="resize-indicator"></div> 
+    </div> 
+</div> 
+
+
+    </div> 
+
+    <script type="module" src="/js/common.js"></script> 
+    <script type="module" src="/js/marked.js"></script> 
+    <script type="module" src="/js/posts.js"></script> 
+</body> 
+</html>

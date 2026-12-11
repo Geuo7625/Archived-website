@@ -1,0 +1,1614 @@
+﻿:root {
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-hover-bg: rgba(255, 255, 255, 0.07);
+  --icon-border: rgba(28, 63, 81, 0.25);
+  --progress-bg-light: rgba(255, 255, 255, 0.3);
+  --bezier-standard: cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* ============================================================
+   页面布局
+   ============================================================ */
+.page-wrapper {
+  display: grid;
+  grid-template-columns: 3fr 7fr;
+  gap: 40px;
+  flex: 1;
+  width: 100%;
+}
+
+.left-panel,
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ============================================================
+   右侧面板（合并所有定义，min-height 以后者为准）
+   ============================================================ */
+.right-panel {
+  min-width: 0;
+  /* 后者覆盖前者：clamp(400px, calc(100vh - 300px), 750px) */
+  height: clamp(400px, calc(100vh - 150px), 100%);
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  border-radius: 24px;
+  padding: 0px 24px 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-theme="dark"] .right-panel {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================
+   右侧头部按钮穿透
+   ============================================================ */
+.right-header .action-buttons,
+.right-header .view-toggle-btn,
+.right-header .sort-arrow,
+.right-header button,
+.right-header a {
+  pointer-events: auto !important;
+}
+
+/* ============================================================
+   评论气泡容器
+   ============================================================ */
+.comment-stage,
+#commentStage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+
+/* ============================================================
+   标题
+   ============================================================ */
+
+.action-buttons {
+  position: relative;
+  z-index: 21;
+  margin-top: -14px;
+}
+
+.view-toggle-btn,
+.sort-arrow {
+  position: relative;
+  z-index: 22;
+  pointer-events: auto;
+}
+
+.title-sm {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-top: -14px;
+}
+
+/* ============================================================
+   消息卡片
+   ============================================================ */
+.message-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border: 1px solid var(--tag-border-light);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09);
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+
+html[data-theme="dark"] .message-card {
+  background: var(--glass-bg);
+  border-color: var(--tag-border-dark);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   输入行 & 分割线
+   ============================================================ */
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.card-divider {
+  height: 1px;
+  background: var(--tag-border-light);
+  margin: 12px 0;
+  width: 100%;
+}
+
+/* ============================================================
+   昵称输入 & 消息输入
+   ============================================================ */
+.nickname-input,
+.message-input {
+  flex: 1; /* 合并共有 */
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-body);
+  outline: none;
+  transition:
+    background 0.3s var(--bezier-standard),
+    border-color 0.3s var(--bezier-standard),
+    box-shadow 0.3s var(--bezier-standard);
+  border-radius: 14px;
+  font-size: 0.95rem; /* 合并共有 */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 昵称输入独有尺寸 */
+.nickname-input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+}
+
+/* 聚焦效果 */
+.nickname-input:focus,
+.message-input:focus {
+  background: var(--glass-bg);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+html[data-theme="dark"] .nickname-input:focus,
+html[data-theme="dark"] .message-input:focus {
+  background: var(--glass-bg);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+/* 占位文字 */
+.nickname-input::placeholder,
+.message-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+/* 消息输入包装器 */
+.textarea-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 140px;
+  transition: min-height 0.4s var(--bezier-standard);
+}
+
+/* 消息输入独有尺寸与行为 */
+.message-input {
+  min-height: 100%;
+  padding: 12px 14px;
+  padding-bottom: 34px !important;
+  line-height: 1.6;
+  resize: none;
+  /* Firefox 简约滚动条 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.08) transparent;
+}
+
+/* -------- 简约滚动条（Webkit：Chrome / Edge / Safari）-------- */
+
+/* 1. 彻底隐藏上下小箭头按钮 */
+.message-input::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.message-input::-webkit-scrollbar {
+  width: 4px; /* 把宽度压到 4px */
+}
+
+.message-input::-webkit-scrollbar-track {
+  background: transparent; /* 轨道完全透明 */
+}
+
+/* 亮色模式：默认 & Hover 颜色更浅 */
+.message-input::-webkit-scrollbar-thumb {
+  background: var(--glass-bg-dark-h);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.message-input::-webkit-scrollbar-thumb:hover {
+  background: var(--glass-bg-dark); /* 鼠标悬浮时颜色变浅 */
+}
+
+/* -------- 暗色模式适配 -------- */
+html[data-theme="dark"] .message-input {
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent; /* Firefox */
+}
+
+html[data-theme="dark"] .message-input::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="dark"] .message-input::-webkit-scrollbar-thumb:hover {
+  background: var(--glass-bg); /* 暗色模式下悬浮同样变浅 */
+}
+
+/* -------- 列表区：继续隐藏滚动条 -------- */
+.list-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.list-stage {
+  scrollbar-width: none; /* Firefox 也隐藏 */
+}
+
+/* 输入错误 */
+.input-error {
+  animation: horizontalShaking 0.3s;
+  border-color: #ff4d4f !important;
+}
+
+.input-error::placeholder {
+  color: #ff4d4f !important;
+}
+/* ============================================================
+   表情切换按钮
+   ============================================================ */
+.emoji-toggle-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 24px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.3s var(--bezier-standard),
+    transform 0.3s var(--bezier-standard),
+    filter 0.3s var(--bezier-standard);
+}
+
+.emoji-toggle-btn:hover {
+  background: var(--glass-bg-dark);
+  transform: scale(1.02);
+}
+
+.emoji-toggle-btn:active {
+  transform: scale(0.94);
+}
+
+html[data-theme="dark"] .emoji-toggle-btn:hover {
+  background: var(--glass-bg);
+}
+
+/* ============================================================
+   表情选择器
+   ============================================================ */
+.emoji-picker-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--bezier-standard);
+  contain: layout;
+}
+
+.emoji-picker-wrapper.open {
+  grid-template-rows: 1fr;
+}
+
+.emoji-picker-container {
+  overflow: hidden;
+}
+
+.emoji-picker-content {
+  background: transparent;
+  padding: 12px 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(-10px);
+  transition:
+    opacity 0.3s var(--bezier-standard),
+    transform 0.3s var(--bezier-standard),
+    filter 0.3s var(--bezier-standard);
+}
+
+.emoji-picker-wrapper.open .emoji-picker-content {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* ============================================================
+   快捷插入项目
+   ============================================================ */
+.quick-insert-item {
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--glass-bg-dark);
+  border: 1px solid transparent;
+  font-size: 1rem;
+  color: var(--text-primary);
+  user-select: none;
+  transition:
+    background 0.5s var(--bezier-standard),
+    transform 0.7s var(--bezier-standard);
+}
+
+.quick-insert-item:hover {
+  background: var(--glass-bg-dark-h);
+  transform: scale(1.1);
+}
+
+html[data-theme="dark"] .quick-insert-item {
+  background: var(--glass-bg-dark-h);
+}
+
+html[data-theme="dark"] .quick-insert-item:hover {
+  background: var(--glass-bg);
+}
+
+/* ============================================================
+   字数统计
+   ============================================================ */
+.word-count {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.word-count.near-limit {
+  color: #f5a623;
+  opacity: 0.9;
+}
+
+.word-count.at-limit {
+  color: #ff4d4f;
+  opacity: 1;
+  font-weight: bold;
+}
+
+/* ============================================================
+   消息数量徽章
+   ============================================================ */
+.message-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--card-bg);
+  border: 1px solid var(--tag-border-light);
+  padding: 2px 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  margin-left: 8px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  vertical-align: middle; /* 锁定在 h2 内部的垂直对齐方式 */
+
+  will-change: width;
+}
+
+html[data-theme="dark"] .message-count-badge {
+  background: var(--glass-bg-dark-h);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.badge-text {
+  display: inline-block;
+  padding: 0 6px;
+  filter: blur(0px);
+  opacity: 1;
+  transform: translateX(0);
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.35s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.35s cubic-bezier(0.25, 1, 0.3, 1),
+    filter 0.35s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.badge-text.fade-exit {
+  opacity: 0;
+  transform: translateX(20px);
+  filter: blur(8px) !important;
+}
+
+.badge-text.fade-enter {
+  opacity: 0;
+  transform: translateX(-20px);
+  filter: blur(8px) !important;
+  transition: none !important;
+}
+
+/* ============================================================
+   页脚控制区域
+   ============================================================ */
+.footer-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 0px;
+}
+
+/* ============================================================
+   1. 布局与基础容器
+   ============================================================ */
+.footer-options-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.footer-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 竖线分隔符 */
+.vertical-divider {
+  width: 1px;
+  height: 14px;
+  margin-left: -17px;
+  background: var(--text-muted, #888);
+  transition:
+    opacity 0.4s ease,
+    filter 0.4s ease,
+    margin 0.4s ease,
+    max-width 0.4s ease;
+}
+
+/* ============================================================
+   2. 自定义复选框 & 标签交互
+   ============================================================ */
+.custom-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.custom-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 200px;
+  white-space: nowrap;
+  transform-origin: left center;
+  /* 包含 filter、opacity 和尺寸的丝滑过渡 */
+  transition:
+    transform 0.2s ease,
+    color 0.25s ease,
+    max-width 0.4s ease,
+    opacity 0.4s ease,
+    filter 0.4s ease,
+    margin 0.4s ease;
+}
+
+.custom-checkbox-label:hover {
+  color: var(--text-primary);
+  transform: scale(1.02);
+}
+
+/* 按下时的微模糊与缩放凹陷感 */
+.custom-checkbox-label:active {
+  filter: blur(1.5px);
+  opacity: 0.6;
+  transform: scale(0.97);
+  transition: all 0.1s ease;
+}
+
+/* ============================================================
+   3. 复选框图标与打勾动画
+   ============================================================ */
+.custom-checkbox-box.borderless {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 描边打勾图标（统一使用 var(--text-primary)，彻底解决深色模式颜色异常问题） */
+.checkbox-icon.stroke-only {
+  width: 12px;
+  height: 10px;
+  stroke: var(--text-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  /* 路径绘制动画 */
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 勾选状态：展示勾选路径 */
+.custom-checkbox-input:checked
+  + .custom-checkbox-box.borderless
+  .checkbox-icon.stroke-only {
+  stroke-dashoffset: 0;
+}
+
+/* ============================================================
+   4. 帮助按钮与展开面板
+   ============================================================ */
+.help-toggle-btn {
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.help-toggle-btn:hover {
+  color: var(--text-primary);
+  transform: scale(1.15);
+}
+
+.help-toggle-btn:active {
+  color: var(--text-primary);
+  transform: scale(0.98);
+}
+
+/* 使用 Grid 0fr -> 1fr 实现绝对平滑的展开收起动画 */
+.help-panel-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+  width: 100%;
+}
+
+.help-panel-wrapper.open {
+  grid-template-rows: 1fr;
+  margin-bottom: 12px;
+}
+
+.help-panel-container {
+  overflow: hidden;
+}
+
+.help-panel-content {
+  background: var(--glass-bg-dark);
+  border: 1px solid var(--tag-border-light, rgba(0, 0, 0, 0.08));
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.help-panel-wrapper.open .help-panel-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.help-panel-content p {
+  margin: 0 0 6px 0;
+}
+
+.help-panel-content p:last-child {
+  margin: 0;
+}
+
+/* ============================================================
+   5. 特效动画与隐退样式
+   ============================================================ */
+/* 错误/提醒晃动 */
+@keyframes shakeElement {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.shake-animation {
+  animation: shakeElement 0.4s ease-in-out;
+}
+
+/* 动态高斯模糊退场/隐藏类 */
+.hide-ip-option {
+  max-width: 0 !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  filter: blur(4px) !important;
+  transform: scale(0.9) !important;
+  pointer-events: none !important;
+}
+
+/* ============================================================
+   6. 深色模式主题适配
+   ============================================================ */
+html[data-theme="dark"] .help-panel-content {
+  background: var(--glass-bg);
+  border-color: var(--tag-border-dark, rgba(255, 255, 255, 0.08));
+}
+
+html[data-theme="dark"] .checkbox-icon.stroke-only {
+  /* 保持跟随深色模式的主文本颜色（通常是白色或浅灰） */
+  stroke: var(--text-primary);
+}
+
+/* ============================================================
+   提交按钮
+   ============================================================ */
+.submit-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  background: rgba(0, 0, 0, 0.025);
+  border: 1px solid var(--tag-border-light);
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition:
+    background 0.3s var(--bezier-standard),
+    border-color 0.3s var(--bezier-standard);
+}
+
+.submit-btn:hover {
+  background: var(--glass-bg-dark);
+}
+
+.submit-btn.loading {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.submit-btn.loading .btn-text {
+  display: none;
+}
+
+.submit-btn.success .btn-text {
+  display: none;
+}
+
+.btn-loader {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--text-primary);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  animation: rotateLoader 0.8s linear infinite;
+}
+
+.submit-btn.loading .btn-loader {
+  display: inline-block;
+}
+
+.btn-success {
+  display: none;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.submit-btn.success .btn-success {
+  display: inline-block;
+}
+
+html[data-theme="dark"] .submit-btn {
+  background: var(--glass-bg);
+  border-color: var(--tag-border-dark);
+}
+
+html[data-theme="dark"] .submit-btn:hover {
+  background: var(--glass-bg);
+}
+
+@keyframes rotateLoader {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.verify-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start; /* 改为顶部对齐 */
+  gap: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px);
+  transition:
+    opacity 0.6s var(--bezier-standard),
+    transform 0.6s var(--bezier-standard);
+  z-index: 10;
+  padding-left: 40px;
+  padding-top: 140px; /* 用 padding-top 固定垂直位置，数值按需调整 */
+  /* 移除原来的 padding-bottom: 70px; */
+}
+
+/* 响应式调整：移动端也改用 padding-top */
+@media (max-width: 768px) {
+  .verify-overlay {
+    padding-left: 30px;
+    padding-top: 140px; /* 保持原来视觉上的“往上顶”效果 */
+  }
+}
+.verify-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.verify-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.verify-text {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+  transition: color 0.7s ease;
+}
+
+.verify-subtext {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Turnstile 容器：左对齐 */
+#cf-turnstile-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  transform-origin: left center;
+  margin: 4px 0;
+  width: max-content;
+}
+
+@media (max-width: 1024px) {
+  #cf-turnstile-container {
+    transform: scale(0.9);
+  }
+}
+
+/* 取消按钮 */
+.verify-cancel-btn {
+  padding: 8px 24px;
+  background: rgba(28, 63, 81, 0.03);
+  color: var(--text-primary);
+  border: 1px solid rgba(28, 63, 81, 0.2);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 30px;
+}
+
+.verify-cancel-btn:hover {
+  background: rgba(28, 63, 81, 0.07);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.verify-cancel-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* 深色模式微调 */
+html[data-theme="dark"] .verify-text {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .verify-cancel-btn {
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #d0e2ef;
+}
+
+html[data-theme="dark"] .verify-cancel-btn:hover {
+  background: var(--glass-bg);
+}
+
+/* 左侧父级容器定位基准 */
+.left-panel {
+  position: relative;
+  min-width: 380px;
+}
+@media (max-width: 1024px) {
+  .left-panel {
+    min-width: auto;
+  }
+}
+
+/* 表单内部所有组件的动效承载容器 */
+.message-form-wrapper {
+  transition:
+    filter 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+  will-change: filter, opacity, transform;
+}
+
+/* 触发验证时：文字、输入框、按钮等整体模糊、淡出、向后微缩 */
+.message-form-wrapper.is-verifying {
+  filter: blur(12px);
+  opacity: 0.35;
+  transform: scale(0.96);
+  pointer-events: none; /* 模糊状态下防误触 */
+  user-select: none;
+}
+
+/* ============================================================
+   排序箭头
+   ============================================================ */
+.sort-arrow {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity 0.6s var(--bezier-standard),
+    filter 0.6s var(--bezier-standard);
+}
+
+.sort-arrow.hidden {
+  opacity: 0;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.sort-icon.asc {
+  transform: rotate(180deg);
+}
+
+/* 圆环容器样式 */
+.scroll-progress-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  color: var(--text-primary);
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    opacity 0.6s var(--bezier-standard),
+    filter 0.6s var(--bezier-standard),
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scroll-progress-ring:hover {
+  opacity: 1;
+}
+
+.scroll-progress-ring:active {
+  filter: blur(1.5px);
+  opacity: 0.6;
+  transform: scale(0.96);
+  transition: all 0.1s ease;
+}
+
+.scroll-progress-ring.hidden {
+  opacity: 0;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.ring-progress {
+  /* 保持你的原有设置，加上 opacity 的渐隐过渡 */
+  transition:
+    stroke-dashoffset 0.1s linear,
+    opacity 0.2s ease;
+  stroke: currentColor;
+}
+/* ============================================================
+   展示容器
+   ============================================================ */
+.stage-container {
+  position: relative;
+  /* 左右各向外拓宽 32px，防止阴影被容器裁剪 */
+  width: calc(100% + 64px);
+  margin-left: -32px;
+  margin-right: -32px;
+  margin-top: -60px;
+  margin-bottom: 0px;
+  min-height: 250px;
+  flex: 1;
+}
+
+/* ============================================================
+   列表（合并所有定义，以层叠最终值为准）
+   padding-top: 17px（!important 覆盖），其余为后者 padding 的值
+   mask: black 3% ~ 88%
+   gap: 12px（后者）
+   ============================================================ */
+.list-stage {
+  /* 上下左右留足 Padding 承载阴影，卡片实际宽度 = (100% + 64px) - 64px = 原宽度 */
+  padding: 60px 60px 16px 60px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.list-stage.blur-active {
+  filter: blur(6px) !important;
+  opacity: 0.4 !important;
+}
+
+/* ============================================================
+   视图层
+   ============================================================ */
+
+.view-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.4s var(--bezier-standard),
+    filter 0.4s var(--bezier-standard);
+}
+
+.view-layer.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   列表项容器及伪元素
+   ============================================================ */
+.list-items-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  overflow-anchor: none;
+}
+
+.list-items-container::before {
+  content: "";
+  display: block;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.list-items-container::after {
+  content: "";
+  display: block;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   1. 外层包裹框：入场 / 插入动画
+   ============================================================ */
+.list-item-wrapper {
+  width: 100%;
+  margin-bottom: 0px; /* 间距移到外层管理 */
+  animation: staggerSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* 逐张飞入关键帧（作用在外层） */
+@keyframes staggerSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   2. 内层卡片： 景深 
+   ============================================================ */
+
+.list-item {
+  --scroll-scale: 1;
+  --scroll-opacity: 1;
+  --scroll-blur: 0px;
+  --scroll-translate: 0px;
+  border-radius: 24px;
+  background: var(--card-bg);
+
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09);
+  border: 1px solid var(--tag-border-light);
+  padding: 10px 18px;
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  transform: translate3d(0, var(--scroll-translate), 0)
+    scale(var(--scroll-scale));
+  opacity: var(--scroll-opacity);
+  filter: blur(var(--scroll-blur));
+  transform-origin: center center;
+  transition:
+    border-color 0.3s var(--bezier-standard),
+    box-shadow 0.3s var(--bezier-standard);
+}
+
+html[data-theme="dark"] .list-item {
+  background: var(--glass-bg);
+  border-color: var(--tag-border-dark);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* 列表头部 */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.list-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 列表元数据 */
+.list-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.list-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.list-ip {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.65;
+  min-height: 12px;
+}
+
+/* 列表内容 */
+.list-content-wrapper {
+  position: relative;
+}
+
+.list-content {
+  font-size: 1.05rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+  overflow: hidden;
+  max-height: 1.4em;
+  transition: max-height 0.45s var(--bezier-standard);
+}
+
+.list-item.expanded .list-content {
+  max-height: var(--expand-height);
+}
+
+/* 展开提示 */
+.expand-tip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding-left: 20px;
+  background: linear-gradient(to right, transparent, var(--card-bg) 30%);
+  transition:
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* 修复展开后“收起”按钮消失的问题 */
+.list-item.expanded .expand-tip {
+  opacity: 1; /* 保持可见 */
+  pointer-events: auto; /* 允许点击 */
+  /* 增加一个小底板，防止和长文的最后一行字重叠看不清 */
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  padding: 2px 10px;
+  border-radius: 10px; /* 贴合右下角圆角 */
+}
+
+/* 深色模式下的底板适配 */
+html[data-theme="dark"] .list-item.expanded .expand-tip {
+  background: var(--glass-bg);
+}
+
+html[data-theme="dark"] .expand-tip {
+  background: transparent;
+}
+
+/* 列表更新动画 */
+.list-items-container.blur-anim {
+  animation: listUpdateBlur 0.3s var(--bezier-standard) forwards;
+}
+
+@keyframes listUpdateBlur {
+  0% {
+    filter: blur(8px);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 列表卡片依次滑入动画 */
+@keyframes staggerSlideUp {
+  0% {
+    transform: translateY(30px) scale(0.95);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 提交新留言时的平滑推入动画 */
+@keyframes newInsertPush {
+  0% {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    transform: translateY(-30px);
+    overflow: hidden;
+  }
+
+  50% {
+    max-height: 300px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 12px;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+    overflow: visible;
+  }
+}
+
+/* 新留言插入时的展开与向下推入动画 */
+/* 1. 插入状态：强制裁剪溢出，防止推开空间时里面的内容露出来 */
+.list-item-wrapper.new-insert-anim {
+  animation: insertSmoothDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  will-change: height, opacity, transform, filter;
+  overflow: hidden !important;
+}
+
+/* 2. 完结状态：放开裁剪让阴影显示，屏蔽旧动画 */
+.list-item-wrapper.inserted {
+  animation: none !important;
+  overflow: visible !important;
+}
+
+/* 3. 从 0 高度到精确测量高度，配合放大 + 模糊消散 */
+@keyframes insertSmoothDown {
+  0% {
+    height: 0;
+    opacity: 0;
+    transform: scale(0.65) translateY(-40px); /* 起始时缩小至65%，并向上偏移 */
+    filter: blur(15px);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  100% {
+    height: var(--target-height); /* JS 测量的精准高度 */
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes sortReorder {
+  0% {
+    opacity: 0.1;
+    /* 起始状态：稍微缩小(0.96)、向下偏移(8px) 并带有 6px 模糊 */
+    transform: scale(1) translateY(0px);
+    filter: blur(4px);
+  }
+
+  100% {
+    opacity: 1;
+    /* 终点状态：还原 100% 大小、无偏移、无模糊 */
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes quickFadeIn {
+  from {
+    opacity: 0.3;
+    transform: scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================
+   气泡项
+   ============================================================ */
+.bubble-item {
+  position: fixed;
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 24px;
+  top: 0;
+  left: 0;
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  will-change: transform;
+  opacity: 0;
+  filter: blur(8px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04);
+  transition:
+    opacity 0.8s var(--bezier-standard),
+    filter 0.8s var(--bezier-standard);
+}
+
+.bubble-item.entered {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.bubble-item.paused {
+  animation-play-state: paused !important;
+}
+
+.bubble-item.paused .bubble-inner {
+  border-color: var(--text-primary);
+}
+
+/* 气泡粒子 */
+.bubble-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+}
+
+/* 气泡内部 */
+.bubble-inner {
+  display: inline-flex;
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border: 1px solid var(--tag-border-light);
+  color: var(--text-body);
+  border-radius: 40px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  cursor: grab;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.3s var(--bezier-standard),
+    border-color 0.3s var(--bezier-standard),
+    color 0.3s var(--bezier-standard);
+}
+
+.bubble-inner:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--text-primary);
+}
+
+.bubble-inner:active {
+  cursor: grabbing;
+}
+
+html[data-theme="dark"] .bubble-inner {
+  background: var(--glass-bg);
+  border-color: var(--tag-border-dark);
+}
+
+html[data-theme="dark"] .bubble-inner:hover {
+  background: var(--glass-bg);
+}
+
+/* 气泡尺寸 */
+.bubble-sm .bubble-inner {
+  font-size: 0.85rem;
+  padding: 6px 14px;
+}
+
+.bubble-md .bubble-inner {
+  font-size: 0.95rem;
+  padding: 10px 20px;
+}
+
+.bubble-lg .bubble-inner {
+  font-size: 1.15rem;
+  padding: 14px 26px;
+}
+
+/* ============================================================
+   时间提示工具
+   ============================================================ */
+.time-tooltip {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate(-50%, -30px) scale(0.95);
+  z-index: 10000;
+  transition:
+    left 0.1s ease-out,
+    top 0.1s ease-out,
+    opacity 0.25s var(--bezier-standard),
+    transform 0.25s var(--bezier-standard),
+    filter 0.25s var(--bezier-standard);
+}
+
+.time-tooltip.show {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -40px) scale(1);
+}
+
+/* ============================================================
+   视图切换按钮
+   ============================================================ */
+.view-toggle-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+  user-select: none;
+}
+
+.view-toggle-btn.switching {
+  filter: blur(4px);
+  opacity: 0.2;
+}
+
+/* ============================================================
+   彩蛋文字
+   ============================================================ */
+.easter-egg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  filter: blur(16px);
+  will-change: filter, opacity;
+  animation: eggBlurFadeIn 1.5s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+}
+
+@keyframes eggBlurFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  100% {
+    opacity: 0.55;
+    filter: blur(0);
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ============================================================
+   通用动画关键帧
+   ============================================================ */
+@keyframes horizontalShaking {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+/* ============================================================
+   响应式设计（移动端贴边优化）
+   ============================================================ */
+@media (max-width: 768px) {
+  .page-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .textarea-wrapper {
+    min-height: 120px;
+  }
+
+  .message-input {
+    min-height: 110px;
+  }
+
+  /* 1. 移除右侧容器的左右 Padding，使其成为无间距的边缘参照物 */
+  .right-panel {
+    width: 100%;
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    border: none !important;
+    padding: 0; /* 彻底清除左右内边距，让卡片可以完全贴边 */
+  }
+
+  /* 2. 将 stage-container 左右向外延伸 16px */
+  .stage-container {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+    margin-top: 0;
+    min-height: 650px;
+  }
+
+  /* 3. 给 list-stage 加上 16px 的左右内边距 */
+  .list-stage {
+    padding: 12px 16px; /* 左右内边距让阴影完整显示，同时卡片仍完全贴合屏幕视觉边缘 */
+  }
+
+  /* 4. 弹幕气泡保持全宽 */
+  .comment-stage {
+    min-height: 650px;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 24px;
+    border-radius: 0 0 22px 22px;
+  }
+}

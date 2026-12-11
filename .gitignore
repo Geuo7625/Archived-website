@@ -1,0 +1,22 @@
+# 忽略依赖库
+node_modules/
+
+# 忽略构建产物
+dist/
+
+# 忽略本地配置、日志和缓存
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+
+# 按仓库整理要求排除的内容
+/space/
+/public/article/
+/public/cursor/
+/public/space/
+/public/image/article/
+/public/image/cursor/
+/public/image/space/

@@ -1,0 +1,759 @@
+/* ==========================================================================
+   Markdown 正文解析样式（已整理，去重，修复冲突）
+   ========================================================================== */
+
+/* ---------- 基础排版 ---------- */
+.markdown-body {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+[data-theme="dark"] .markdown-body {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  margin-top: 1.6em;
+  margin-bottom: 0.8em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .markdown-body h1,
+[data-theme="dark"] .markdown-body h2,
+[data-theme="dark"] .markdown-body h3,
+[data-theme="dark"] .markdown-body h4 {
+  color: #ffffff;
+}
+
+.markdown-body h1 {
+  font-size: 1.8rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 0.3em;
+}
+
+[data-theme="dark"] .markdown-body h1 {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.markdown-body h2 {
+  font-size: 1.5rem;
+}
+.markdown-body h3 {
+  font-size: 1.25rem;
+}
+
+.markdown-body p {
+  margin-bottom: 1.1em;
+}
+
+.markdown-body a {
+  color: var(--theme-color);
+  text-decoration: none;
+}
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+/* 引用块 */
+.markdown-body blockquote {
+  position: relative;
+  margin: 16px 0;
+  padding: 12px 20px;
+  border-left: none;
+  border-radius: 12px;
+  color: var(--text-primary);
+}
+
+.markdown-body blockquote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 28px;
+  width: 4px;
+  background-color: #939393;
+  border-radius: 4px;
+}
+
+/* 行内代码 */
+.markdown-body code:not(.hljs) {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 0.2em 0.4em;
+  background: var(--glass-bg-dark);
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+[data-theme="dark"] .markdown-body code:not(.hljs) {
+  background: var(--glass-bg);
+  color: #f3f4f6;
+}
+
+/* 列表 */
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 2em;
+  margin-bottom: 1em;
+  color: var(--text-primary);
+}
+.markdown-body ul ul,
+.markdown-body ol ol {
+  margin-bottom: 0;
+}
+.markdown-body li::marker {
+  color: var(--text-primary);
+}
+
+/* 键盘按键 */
+kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    margin: 0 0.2em;
+
+    font-family: inherit;
+    font-size: 0.82em;
+    line-height: 1.35;
+    color: var(--text-primary);
+
+    background: rgba(127, 127, 127, 0.1);
+    border: 1px solid rgba(127, 127, 127, 0.18);
+    border-radius: 6px;
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+
+    white-space: nowrap;
+    vertical-align: 1px;
+}
+
+/* 图片基础 */
+.markdown-body .md-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* 行内图片（缩小为文字高度） */
+.markdown-body p:not(.md-img-block) .md-image {
+  display: inline-block !important;
+  width: 1em !important;
+  height: 1em !important;
+  max-width: none !important;
+  max-height: 1em !important;
+  object-fit: contain !important;
+  margin: 0 0.15em !important;
+  vertical-align: -0.15em !important;
+}
+
+/* 独立大图 */
+.markdown-body p.md-img-block .md-image {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 1.5em auto !important;
+  vertical-align: initial !important;
+}
+
+/* ---------- 表格（统一方案） ---------- */
+/* 原生表格作为滚动容器 */
+.markdown-body table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  word-break: normal;
+  overflow-wrap: normal;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 140, 140, 0.35) transparent;
+}
+
+[data-theme="dark"] .markdown-body table {
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.markdown-body table::-webkit-scrollbar {
+  height: 5px;
+}
+.markdown-body table::-webkit-scrollbar-track {
+  background: transparent;
+}
+.markdown-body table::-webkit-scrollbar-thumb {
+  background: rgba(140, 140, 140, 0.35);
+  border-radius: 99px;
+}
+.markdown-body table::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 140, 140, 0.65);
+}
+
+[data-theme="dark"] .markdown-body table::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
+[data-theme="dark"] .markdown-body table::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* 单元格统一样式（仅下边框，禁止换行） */
+.markdown-body th,
+.markdown-body td,
+.table-wrapper th,
+.table-wrapper td {
+  padding: 12px 16px;
+  border: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15) !important;
+  white-space: nowrap;
+  word-break: normal;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .markdown-body th,
+[data-theme="dark"] .markdown-body td,
+[data-theme="dark"] .table-wrapper th,
+[data-theme="dark"] .table-wrapper td {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.markdown-body th,
+.table-wrapper th {
+  background-color: transparent !important;
+  font-weight: 600;
+}
+
+/* 手动包裹的表格容器（可选，与原生表格方案兼容） */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1em 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 140, 140, 0.35) transparent;
+}
+
+.table-wrapper table {
+  display: table;
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+/* 外部容器滚动条 */
+.table-wrapper::-webkit-scrollbar {
+  height: 5px;
+}
+.table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(140, 140, 140, 0.35);
+  border-radius: 99px;
+}
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 140, 140, 0.65);
+}
+
+[data-theme="dark"] .table-wrapper {
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+[data-theme="dark"] .table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
+[data-theme="dark"] .table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- 代码块容器 ---------- */
+.markdown-body .code-block-wrapper {
+  margin: 16px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(var(--blur-size));
+  border: 1px solid rgba(149, 148, 148, 0.847);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  background: rgba(33, 33, 33, 0.907); /* 浅色模式半透明背景 */
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="dark"] .markdown-body .code-block-wrapper {
+  background: #212121;
+  border-color: rgba(149, 148, 148, 0.847);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* 代码块头部 */
+.markdown-body .code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 14px;
+  background: #424242;
+  color: #f8fafc;
+  user-select: none;
+}
+
+[data-theme="dark"] .markdown-body .code-header {
+  background: var(--glass-bg-dark-h);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 头部按钮容器 */
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* 强制让 hljs 代码块背景透明，避免偏蓝 */
+.markdown-body .pre-container code.hljs {
+  background: transparent !important;
+}
+
+/* 复制按钮与运行按钮基础样式 */
+.markdown-body .copy-btn,
+.run-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #abb2bf;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.markdown-body .copy-btn:hover,
+.run-btn:hover {
+  transform: scale(1.1);
+}
+.markdown-body .copy-btn:active,
+.run-btn:active {
+  transform: scale(0.9);
+}
+
+/* 复制按钮 SVG 动画 */
+.markdown-body .copy-btn svg {
+  position: absolute;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.markdown-body .copy-btn .icon-copy {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.markdown-body .copy-btn .icon-check {
+  opacity: 0;
+  transform: scale(0.6) rotate(-15deg);
+}
+
+.markdown-body .copy-btn .icon-check polyline {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0s;
+}
+
+/* 复制成功状态 */
+.markdown-body .copy-btn.copied {
+  border-color: inherit;
+}
+
+.markdown-body .copy-btn.copied .icon-copy {
+  opacity: 0;
+  transform: scale(0.4) rotate(45deg);
+}
+
+.markdown-body .copy-btn.copied .icon-check {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  color: #10b981;
+}
+
+.markdown-body .copy-btn.copied .icon-check polyline {
+  stroke-dashoffset: 0;
+}
+
+
+/* 预览内容容器 */
+.preview-content {
+  background: #fff;
+  color: #000;
+  padding: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: 500px;
+  overflow: auto;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-top: 1px solid #333;
+}
+
+.preview-content svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- 代码块内部结构（pre-container / 行号 / 折叠） ---------- */
+.pre-container {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.pre-container pre {
+  margin: 0;
+  padding: 12px;
+  overflow-y: hidden !important;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.pre-container.collapsed {
+  max-height: 240px;
+}
+
+.line-numbers {
+  padding: 12px 8px;
+  text-align: right;
+  color: #6e7681;
+  user-select: none;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  font-family: Consolas, Monaco, "Courier New", monospace !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.pre-container code {
+  font-family: Consolas, Monaco, "Courier New", monospace !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: #d4d4d4;
+  padding: 0 !important;
+  margin: 0 !important;
+  white-space: pre !important;
+  word-break: normal !important;
+  display: block;
+}
+
+.line-numbers span {
+  height: 21px;
+  display: block;
+}
+
+/* 折叠遮罩 */
+.collapse-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  pointer-events: none;
+  background: linear-gradient(transparent, #242424);
+  transition: opacity 0.3s ease;
+}
+.pre-container:not(.collapsed) .collapse-overlay {
+  opacity: 0;
+}
+
+/* 展开/收起按钮 */
+.code-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #242424;
+  color: #a3a3a3;
+  border: none;
+  border-top: 1px solid #333;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.code-toggle-btn:hover {
+  background: #2d2d2d;
+  color: #fff;
+}
+
+.code-toggle-btn svg {
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.pre-container:not(.collapsed) + .code-toggle-btn svg {
+  transform: rotate(180deg);
+}
+
+/* ---------- 代码块滚动条（Webkit + Firefox） ---------- */
+.markdown-body .code-block-wrapper pre,
+.markdown-body .code-block-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.markdown-body .code-block-wrapper pre::-webkit-scrollbar,
+.markdown-body .code-block-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.markdown-body .code-block-wrapper pre::-webkit-scrollbar-track,
+.markdown-body .code-block-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.markdown-body .code-block-wrapper pre::-webkit-scrollbar-thumb,
+.markdown-body .code-block-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+}
+.markdown-body .code-block-wrapper pre::-webkit-scrollbar-thumb:hover,
+.markdown-body .code-block-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.markdown-body .code-block-wrapper pre::-webkit-scrollbar-corner,
+.markdown-body .code-block-wrapper::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 代码选中高亮 */
+.markdown-body .code-block-wrapper ::selection {
+  background-color: #264f78;
+  color: #ffffff;
+}
+.markdown-body .code-block-wrapper ::-moz-selection {
+  background-color: #264f78;
+  color: #ffffff;
+}
+
+/* ---------- KaTeX 数学公式 ---------- */
+.markdown-body .katex {
+  font-size: 1.05em;
+  color: var(--mb-text-color);
+}
+.markdown-body .katex-display {
+  margin: 1.2em 0;
+  padding: 0.5em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--mb-text-color);
+  -webkit-overflow-scrolling: touch;
+}
+[data-theme="dark"] .markdown-body .katex {
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- 标题锚点 ---------- */
+.md-heading {
+  position: relative;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.header-anchor {
+  float: left;
+  margin-left: -1.2em;
+  opacity: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.md-heading:hover .header-anchor {
+  opacity: 1;
+}
+
+/* 1. 基础容器适配（涵盖 GFM, Obsidian, VitePress, Remark） */
+.markdown-alert,
+.admonition,
+.custom-block,
+div[data-callout] { 
+  border-left: 4px solid #e2e8f0; 
+  padding: 12px 16px; 
+  margin: 1em 0; 
+  border-radius: 0 6px 6px 0; 
+  background: rgb(248, 250, 252, 0.08); 
+  color: var(--text-primary, #1e293b); 
+} 
+
+.markdown-alert-title,
+.admonition-title,
+.custom-block-title,
+.callout-title { 
+  font-weight: 600; 
+  margin-bottom: 4px; 
+} 
+
+/* 2. NOTE (蓝色) */
+.markdown-alert-note,
+.admonition-note,
+.custom-block.note,
+div[data-callout="note"] {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+.markdown-alert-note .markdown-alert-title,
+.admonition-note .admonition-title,
+.custom-block.note .custom-block-title,
+div[data-callout="note"] .callout-title { color: #1d4ed8; }
+
+/* 3. TIP / INFO (绿色) */
+.markdown-alert-tip,
+.admonition-tip,
+.custom-block.tip,
+.custom-block.info,
+div[data-callout="tip"],
+div[data-callout="info"] { 
+  border-color: #10b981; 
+  background: rgba(16, 185, 129, 0.08); 
+} 
+.markdown-alert-tip .markdown-alert-title,
+.admonition-tip .admonition-title,
+.custom-block.tip .custom-block-title,
+div[data-callout="tip"] .callout-title { color: #047857; }
+
+/* 4. IMPORTANT (紫色) */
+.markdown-alert-important,
+.admonition-important,
+.custom-block.important,
+div[data-callout="important"] {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.08);
+}
+.markdown-alert-important .markdown-alert-title,
+.admonition-important .admonition-title,
+.custom-block.important .custom-block-title,
+div[data-callout="important"] .callout-title { color: #6d28d9; }
+
+/* 5. WARNING (黄色/橙色) */
+.markdown-alert-warning,
+.admonition-warning,
+.custom-block.warning,
+div[data-callout="warning"] { 
+  border-color: #f59e0b; 
+  background: rgba(245, 158, 11, 0.08); 
+} 
+.markdown-alert-warning .markdown-alert-title,
+.admonition-warning .admonition-title,
+.custom-block.warning .custom-block-title,
+div[data-callout="warning"] .callout-title { color: #b45309; }
+
+/* 6. CAUTION / DANGER (红色) */
+.markdown-alert-caution,
+.markdown-alert-danger,
+.admonition-danger,
+.admonition-caution,
+.custom-block.danger,
+.custom-block.caution,
+div[data-callout="caution"],
+div[data-callout="danger"] { 
+  border-color: #ef4444; 
+  background: rgba(239, 68, 68, 0.08); 
+} 
+.markdown-alert-caution .markdown-alert-title,
+.markdown-alert-danger .markdown-alert-title,
+.admonition-danger .admonition-title,
+.custom-block.danger .custom-block-title,
+div[data-callout="caution"] .callout-title { color: #b91c1c; }
+
+/* ---------- 折叠面板 details ---------- */
+.md-details {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin: 1em 0;
+  overflow: hidden;
+  background: #fafafa;
+  color: var(--text-primary);
+}
+.md-details summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 16px;
+  background: #f1f5f9;
+  user-select: none;
+  transition: 0.3s;
+}
+.md-details summary:hover {
+  background: #e2e8f0;
+}
+.details-content {
+  padding: 16px;
+  animation: slideDown 0.3s ease-out;
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- TOC 目录 ---------- */
+.md-toc {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 1em 0;
+  width: fit-content;
+  min-width: 250px;
+  color: var(--text-primary);
+}
+.toc-title {
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+.md-toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+.toc-level-2 {
+  padding-left: 1em;
+}
+.toc-level-3 {
+  padding-left: 2em;
+}
+.toc-level-4 {
+  padding-left: 3em;
+}
+.md-toc a {
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: color 0.2s;
+}
+.md-toc a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* ---------- 脚注 ---------- */
+.footnote-ref a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.footnotes {
+  margin-top: 2em;
+  font-size: 0.9em;
+  color: var(--text-primary);
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 1em;
+}

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Friends - Geuo</title>
+    <link rel="icon" href="/image/favicon.svg" type="image/svg+xml" />
+
+<script> 
+    (function () { 
+        const savedTheme = localStorage.getItem('theme') || 'auto'; 
+        if (savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) { 
+            document.documentElement.setAttribute('data-theme', 'dark'); 
+        } 
+    })(); 
+</script>
+
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/circle.css" />
+    <script type="module" src="/js/nav.js"></script>
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+      defer
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/pinyin-pro/dist/index.js"></script>
+
+  </head>
+  <body>
+    <!-- INJECT_NAV -->
+
+    <div id="toast-container"></div>
+
+    <div class="main-container" id="mainContainer">
+      <div class="page-wrapper">
+        <h1 class="title">Friends</h1>
+        <div class="divider"></div>
+
+        <p
+          class="text-content"
+          id="welcomeText"
+          style="margin-bottom: 32px"
+        ></p>
+
+        <!-- 极简搜索框 -->
+        <div class="search-container" id="searchContainer">
+          <input
+            type="text"
+            id="friendSearchInput"
+            class="search-input"
+            placeholder="搜索朋友们..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="search-line"></div>
+          <div class="search-clear" id="searchClearBtn" title="清空">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              stroke="currentColor"
+              stroke-width="2.5"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </div>
+        </div>
+
+        <div class="friends-grid" id="friendsGrid">
+          <div class="apply-box" id="applyBox">
+            <!-- 磁吸感应外框（隐形，140px 大范围） -->
+            <div class="apply-close-wrapper" id="applyCloseWrapper">
+              <div class="apply-close-btn" id="applyCloseBtn" title="收起">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="apply-header" id="applyHeader">
+              <div class="apply-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+
+              <div class="apply-title-wrapper">
+                <div class="title-collapsed friend-info">
+                  <span class="friend-name">申请友链</span>
+                  <span class="friend-desc">点击填写申请表单</span>
+                </div>
+                <div class="title-expanded friend-info">
+                  <span class="friend-name">欢迎交换友链</span>
+                  <span class="friend-desc">让我们做朋友吧~</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="apply-content">
+              <div class="apply-content-inner">
+                <!-- 左侧：申请表单 (比例 2) -->
+                <div class="apply-left">
+                  <!-- 将原来的表单用 wrapper 包裹起来，方便统一做模糊动画 -->
+                  <div class="apply-form-wrapper" id="applyFormWrapper">
+                    <form class="apply-form" id="applyForm" novalidate>
+                      <input
+                        type="text"
+                        id="friendName"
+                        class="form-input"
+                        placeholder="名称*   "
+                        required
+                      />
+                      <input
+                        type="text"
+                        id="friendDesc"
+                        class="form-input"
+                        placeholder="简介* "
+                        required
+                      />
+                      <input
+                        type="url"
+                        id="friendUrl"
+                        class="form-input"
+                        placeholder="链接*   https://example.com"
+                        required
+                      />
+                      <input
+                        type="url"
+                        id="friendAvatar"
+                        class="form-input"
+                        placeholder="链接*   https://.../avatar.webp"
+                        required
+                      />
+                      <input
+                        type="text"
+                        id="friendHost"
+                        class="form-input"
+                        placeholder="昵称 "
+                      />
+                      <input
+                        type="email"
+                        id="friendEmail"
+                        class="form-input"
+                        placeholder="邮箱 "
+                      />
+                      <input
+                        type="text"
+                        id="friendNotes"
+                        class="form-input"
+                        placeholder="备注  "
+                      />
+
+                      <button type="submit" class="form-submit">
+                        提交申请
+                      </button>
+                    </form>
+                  </div>
+
+                  <!-- 新增：安全验证浮层 -->
+                  <div class="verify-overlay" id="verifyOverlay">
+                    <div class="verify-header">
+                      <div class="verify-text">很快就好…</div>
+                      <div class="verify-subtext">
+                        需要验证一下你是不是机器人~
+                      </div>
+                    </div>
+
+                    <div id="cf-turnstile-container"></div>
+
+                    <button
+                      type="button"
+                      class="verify-cancel-btn"
+                      id="verifyCancelBtn"
+                    >
+                      取消验证
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 右侧：本站信息与申请须知切换 -->
+                <div class="apply-right site-info">
+                  <!-- 新增：分段选择器（滑块控制器） -->
+                  <div class="segmented-control" id="applyTabControl">
+                    <div class="segmented-glider" id="segmentedGlider"></div>
+                    <button
+                      type="button"
+                      class="segmented-btn active"
+                      data-tab="site"
+                    >
+                      本站信息
+                    </button>
+                    <button
+                      type="button"
+                      class="segmented-btn"
+                      data-tab="notice"
+                    >
+                      先看看喵
+                    </button>
+                  </div>
+
+                  <!-- 新增：面板统一切换容器 -->
+                  <div
+                    class="panels-container"
+                    id="panelsContainer"
+                    data-active-tab="site"
+                  >
+                    <!-- 面板 1：本站信息（原有的 md-block 完整移动至此处） -->
+                    <div class="panel-slide site-panel active" id="sitePanel">
+                      <div class="md-block">
+                        <div class="md-h3">网站名称</div>
+                        <div class="md-code" data-copy="Geuo">
+                          <div class="md-code-scroll">
+                            <code>Geuo</code>
+                          </div>
+                          <div class="copy-icon" title="复制">
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="14"
+                              height="14"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              fill="none"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <rect
+                                x="9"
+                                y="9"
+                                width="13"
+                                height="13"
+                                rx="2"
+                                ry="2"
+                              ></rect>
+                              <path
+                                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                              ></path>
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="md-block">
+                        <div class="md-h3">网站简介</div>
+                        <div class="md-code" data-copy="记录创造，探索未知">
+                          <div class="md-code-scroll">
+                            <code>记录创造，探索未知</code>
+                          </div>
+                          <div class="copy-icon" title="复制">
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="14"
+                              height="14"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              fill="none"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <rect
+                                x="9"
+                                y="9"
+                                width="13"
+                                height="13"
+                                rx="2"
+                                ry="2"
+                              ></rect>
+                              <path
+                                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                              ></path>
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="md-block">
+                        <div class="md-h3">主人昵称</div>
+                        <div class="md-code" data-copy="Geuo">
+                          <div class="md-code-scroll">
+                            <code>Geuo</code>
+                          </div>
+                          <div class="copy-icon" title="复制">
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="14"
+                              height="14"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              fill="none"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <rect
+                                x="9"
+                                y="9"
+                                width="13"
+                                height="13"
+                                rx="2"
+                                ry="2"
+                              ></rect>
+                              <path
+                                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                              ></path>
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="md-block">
+                        <div class="md-h3">网站地址</div>
+                        <div class="md-code" data-copy="https://geuo.org">
+                          <div class="md-code-scroll">
+                            <code>https://geuo.org</code>
+                          </div>
+                          <div class="copy-icon" title="复制">
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="14"
+                              height="14"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              fill="none"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <rect
+                                x="9"
+                                y="9"
+                                width="13"
+                                height="13"
+                                rx="2"
+                                ry="2"
+                              ></rect>
+                              <path
+                                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                              ></path>
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="md-block">
+                        <div class="md-h3">头像地址</div>
+                        <div class="avatar-code-wrapper">
+                          <div
+                            class="md-code"
+                            data-copy="https://geuo.org/image/avatar.png"
+                          >
+                            <div class="md-code-scroll">
+                              <code>https://geuo.org/image/avatar.png</code>
+                            </div>
+                            <div class="copy-icon" title="复制">
+                              <svg
+                                viewBox="0 0 24 24"
+                                width="14"
+                                height="14"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <rect
+                                  x="9"
+                                  y="9"
+                                  width="13"
+                                  height="13"
+                                  rx="2"
+                                  ry="2"
+                                ></rect>
+                                <path
+                                  d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                                ></path>
+                              </svg>
+                            </div>
+                          </div>
+                          <a
+                            href="https://geuo.org/image/avatar.png"
+                            class="md-download"
+                            target="_blank"
+                            download
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="15"
+                              height="15"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              fill="none"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path
+                                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                              ></path>
+                              <polyline points="7 10 12 15 17 10"></polyline>
+                              <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>下载头像</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 面板 2：申请须知 (Markdown 动态渲染) -->
+                    <div class="panel-slide notice-panel" id="noticePanel">
+                      <div class="notice-content" id="noticeContent"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="footer-container"></div>
+    </div>
+    <script type="module" src="/js/common.js"></script>
+    <script type="module" src="/js/circle.js"></script>
+  </body>
+</html>

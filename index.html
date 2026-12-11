@@ -1,0 +1,240 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Geuo</title>
+    <link rel="icon" href="/image/favicon.svg" type="image/svg+xml" />
+
+<script> 
+    (function () { 
+        const savedTheme = localStorage.getItem('theme') || 'auto'; 
+        if (savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) { 
+            document.documentElement.setAttribute('data-theme', 'dark'); 
+        } 
+    })(); 
+</script>
+
+
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/index.css" />
+    <script type="module" src="/js/nav.js"></script>
+  </head>
+  <body>
+    <!-- INJECT_NAV -->
+
+    <div id="geuoToast" class="geuo-toast"></div>
+
+    <div class="main-container" id="mainContainer">
+      <div class="page-wrapper">
+        <div class="scroll-container" id="scrollContainer">
+          <section class="scroll-section" data-index="0">
+            <div class="home-wrapper">
+              <div class="hero-section page-stagger">
+                <h1 class="hero-title" id="heroTitle">
+                  Welcome to <span class="highlight">Geuo's</span> Space
+                  <span class="term-cursor" id="titleCursor">_</span>
+                </h1>
+                <p class="hitokoto-text" id="hitokoto" title="点我刷新"></p>
+              </div>
+
+              <div class="status-banner page-stagger">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <div class="status-text">
+                  <span class="label">主人目前：</span
+                  ><span id="statusText">… 正在刷新</span>
+                </div>
+              </div>
+
+              <div class="action-section page-stagger">
+                <a href="/profile" class="redirect-btn" id="exploreBtn">
+                  <span class="btn-text">me</span>
+                  <svg
+                    class="btn-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="scroll-hint" id="scrollHintP1">
+              <span>scroll</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </section>
+
+          <section class="scroll-section" data-index="1">
+            <div class="matrix-wrapper">
+              <div class="section-header page-stagger">
+                <span class="section-num">01 // ABOUT</span>
+                <h2 class="section-title">关于这里</h2>
+              </div>
+
+              <div class="matrix-grid">
+                <div class="matrix-card page-stagger">
+                  <div class="card-icon">✨</div>
+
+                  <h3>起点</h3>
+
+                  <p>
+                    2026 年 5
+                    月，我开始构建这个网站。最初只是想尝试用网页实现丝滑、流畅的打断动画效果。
+                  </p>
+                </div>
+
+                <div class="matrix-card page-stagger">
+                  <div class="card-icon">🧩</div>
+
+                  <h3>构建</h3>
+
+                  <p>
+                    前端使用原生 JS 与 CSS 动画 模块化搭建,
+                    后端采用 Node.js 和Mysql 提供数据支持。
+                  </p>
+                </div>
+
+                <div class="matrix-card page-stagger">
+                  <div class="card-icon">🔭</div>
+
+                  <h3>设计目标</h3>
+
+                  <p>
+                    流畅的交互体验、丝滑的过渡动画，以及介于液态玻璃与固态塑料之间的神秘效果。
+                  </p>
+                </div>
+
+                <div class="matrix-card page-stagger">
+                  <div class="card-icon">🐣</div>
+
+                  <h3>基础服务</h3>
+
+                  <p>
+                    服务器由我自行搭建，并通过 Cloudflare Tunnel
+                    实现公网访问。wow 我比较喜欢这个域名，最终还是把它拿下了。
+                  </p>
+                </div>
+
+                <div class="matrix-card page-stagger">
+                  <div class="card-icon">🌱</div>
+
+                  <h3>计划</h3>
+
+                  <p>
+                    加入说说页面, 完善文章页面，以及更加详细的「关于我」页面。
+                  </p>
+                </div>
+
+                <div class="matrix-card page-stagger">
+                  <div class="card-icon">🌀</div>
+                  <h3>目标</h3>
+                  <p>重构为单页应用（js切页）。27年暑假吧...</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="matrix-wrapper">
+              <div class="section-header page-stagger">
+                <span class="section-num">02 // Credits</span>
+                <h2 class="section-title">谢谢喵</h2>
+              </div>
+              <div class="matrix-grid">
+                <div class="matrix-card page-stagger">
+                  <div class="card-icon">🌱</div>
+
+                  <h3>第一个网页</h3>
+
+                  <p>
+                    <a href="https://servac.top/" target="_blank" rel="noopener"
+                      >隔壁申某人</a
+                    >写的「第一个页面」，让这个小站有了最初的模样。<a
+                      href="/space/before/index.html"
+                      target="_blank"
+                      rel="noopener"
+                      >去考古-第一个网页</a
+                    >
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <section class="scroll-section" data-index="2">
+            <div class="monitor-wrapper">
+              <div class="section-header page-stagger">
+                <span class="section-num">03 // SHELL</span>
+                <h2 class="section-title">
+                   &nbsp;sudo &nbsp;rm &nbsp;-rf &nbsp;/*
+                </h2>
+              </div>
+              <div class="terminal-window page-stagger">
+                <div class="terminal-titlebar">
+                  <div class="dot dot-red"></div>
+                  <div class="dot dot-yellow"></div>
+                  <div class="dot dot-green"></div>
+                  <span class="terminal-path">~ / geuo_space / monitor</span>
+                </div>
+                <div class="terminal-body">
+                  <div class="terminal-line">
+                    <span class="log-tag">[OK]</span> GPU temperature:
+                    acceptable. CPU: emotionally damaged.
+                  </div>
+                  <div class="terminal-line">
+                    <span class="log-tag">[OK]</span> Blender crashed. Auto-save
+                    survived.
+                  </div>
+                  <div class="terminal-line">
+                    <span class="log-tag">[INFO]</span> 99% of this website is
+                    held together by hope.
+                  </div>
+                  <div class="terminal-line dynamic-blink">
+                    <span class="log-tag">[RUNNING]</span> Waiting for someone
+                    to press F12...<span class="term-cursor">_</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="scroll-hint" id="scrollHintP2">
+              <span>scroll</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </section>
+        </div>
+
+        <div class="footer-note" id="footer-container"></div>
+      </div>
+
+      <div class="custom-scrollbar" id="customScrollbar">
+        <div class="scroll-thumb" id="scrollThumb"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/common.js"></script>
+    <script type="module" src="/js/index.js"></script>
+  </body>
+</html>

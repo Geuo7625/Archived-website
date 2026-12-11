@@ -1,0 +1,234 @@
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  min-height: 320px;
+  position: relative;
+  padding-top: 10vh;
+}
+
+/* ===== 核心视觉：动态 SVG 404 ===== */
+.error-svg-container {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin-bottom: 40px;
+  color: var(--text-primary);
+  opacity: 1; /* 容器常亮，由内部 path 控制显示 */
+}
+
+.error-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.04));
+}
+
+html[data-theme="dark"] .error-svg {
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.2));
+}
+
+.svg-paths path {
+  opacity: 0; /* 默认隐藏，防闪烁，等待 JS 唤醒 */
+  /* 单独给形变（视差）加过渡，使其如丝般顺滑 */
+  transition: transform 0.2s ease-out, opacity 0.1s ease;
+  will-change: transform;
+}
+
+.error-svg.floating {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===== 页面元素排版与动画时序 ===== */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    /* 核心修复：动画结束后消除 transform，释放层叠上下文，保护毛玻璃特效 */
+    transform: none; 
+  }
+}
+
+.anim-fade {
+  opacity: 0;
+  visibility: hidden;
+  animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* 匹配严格顺序绘制的时间，整体文字浮现时间后延 */
+.delay-title {
+  animation-delay: 2.1s;
+}
+.delay-btn {
+  animation-delay: 2.3s;
+}
+.delay-countdown {
+  animation-delay: 2.5s;
+}
+
+/* 文字层级优化 */
+.message {
+  margin-bottom: 40px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.msg-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.msg-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ===== 按钮样式 ===== */
+.btn-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border: 1px solid var(--tag-border-light);
+  border-radius: 20px;
+  padding: 12px 32px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.15, 1);
+}
+
+.back-btn.test-btn {
+  padding: 12px 18px;
+}
+
+.back-btn:hover {
+  background: var(--glass-bg);
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-color: var(--tag-border);
+}
+
+.back-btn:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+html[data-theme="dark"] .back-btn {
+  background: var(--tag-bg-dark);
+  border-color: var(--tag-border-dark);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="dark"] .back-btn:hover {
+  background: rgba(30, 40, 60, 0.8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== 倒计时区域 ===== */
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.countdown-num-wrapper {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 1.5em; 
+  height: 3em;
+  overflow: hidden;
+}
+
+.countdown-num {
+  font-family: "PingFang SC", "Inter", -apple-system, system-ui, sans-serif;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              filter 0.5s ease, 
+              opacity 0.5s ease;
+}
+
+.countdown-num.current {
+  transform: translateY(-50%);
+  filter: blur(0);
+  opacity: 1;
+}
+
+.countdown-num.slide-out {
+  transform: translateY(60%);
+  filter: blur(4px);
+  opacity: 0;
+}
+
+.countdown-num.slide-in-start {
+  transform: translateY(-160%);
+  filter: blur(4px);
+  opacity: 0;
+}
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 768px) {
+  .error-svg-container {
+    max-width: 280px;
+    margin-bottom: 30px;
+  }
+  .msg-title {
+    font-size: 1.25rem;
+  }
+  .msg-desc {
+    font-size: 0.9rem;
+  }
+  .btn-group {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .back-btn {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,1070 @@
+﻿@font-face {
+  font-family: "font1";
+  src: url("/font/misans.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+4E00-9FFF, U+3400-4DBF;
+}
+
+@font-face {
+  font-family: "google";
+  src: url("/font/google.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* 新增：2.ttf 字体声明 */
+@font-face {
+  font-family: "custom-title";
+  src: url("/font/font0.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "font1",
+    "google",
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Microsoft YaHei",
+    sans-serif;
+  font-weight: 400;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   1. 浅色主题变量（默认 & 手动强制浅色）
+   ========================================== */
+:root,
+html[data-theme="light"] {
+  --glass-bg: rgba(255, 255, 255, 0.24);
+  --glass-bg-dark: rgba(0, 0, 0, 0.08);
+  --glass-bg-dark-h: rgba(0, 0, 0, 0.15);
+  --card-bg: rgba(255, 255, 255, 0.24);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.12);
+  --text-primary: #203636;
+  --text-secondary: #555555;
+  --text-body: #273232f3;
+  --text-end: #0d3131bb;
+  --text-muted: rgb(46, 67, 72);
+  --theme-color: rgba(107, 142, 148, 0.992);
+  --link-color: #266668;
+  --link-hover: rgb(14, 68, 94);
+  --divider-bg: rgba(0, 0, 0, 0.09);
+  --tag-border-light: rgba(150, 150, 150, 0.1);
+  --tag-bg-dark: rgba(20, 30, 45, 0.15);
+  --tag-border-dark: rgba(255, 255, 255, 0.05);
+  --right-bg: rgba(255, 255, 255, 0.03);
+  --footer-border: rgba(255, 255, 255, 0.2);
+  --pad-top-desk: 40px;
+  --pad-side-desk: 44px;
+  --pad-mob: 27px;
+  --bg-delay: 0s;
+  --blur-size: 16px;
+  --container-hover-bg: transparent;
+  --container-hover-shadow: none;
+  --toggle-btn-bg: rgba(255, 255, 255, 0.12);
+  --toggle-btn-border: rgba(0, 0, 0, 0.08);
+  --page-bg-light:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(246, 248, 250, 0.9),
+      transparent 387%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(210, 220, 225, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #f3f5f6 0%, #e4e8eb 100%);
+
+  --layer-glow-light:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(190, 210, 215, 0.18),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 70% 70%,
+      rgba(220, 215, 195, 0.12),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 20%,
+      rgba(185, 215, 220, 0.16),
+      transparent 35%
+    );
+  /* 上：深黑灰背景，亮部稍微增强 */
+  --page-bg-dark:
+    radial-gradient(
+      65% 55% at 15% 18%,
+      rgba(200, 215, 220, 0.095),
+      transparent 68%
+    ),
+    radial-gradient(
+      60% 50% at 85% 78%,
+      rgba(175, 188, 195, 0.07),
+      transparent 70%
+    ),
+    radial-gradient(
+      75% 65% at 50% 50%,
+      rgba(255, 255, 255, 0.022),
+      transparent 72%
+    ),
+    linear-gradient(135deg, #090b0e 0%, #12161b 48%, #1b2026 100%);
+
+  --layer-glow-dark:
+    radial-gradient(
+      52% 45% at 17% 20%,
+      rgba(165, 195, 200, 0.085),
+      transparent 68%
+    ),
+    radial-gradient(
+      48% 42% at 82% 30%,
+      rgba(130, 170, 175, 0.045),
+      transparent 72%
+    ),
+    radial-gradient(
+      55% 48% at 55% 88%,
+      rgba(155, 185, 188, 0.04),
+      transparent 72%
+    );
+}
+
+/* ==========================================
+   2. 深色主题变量
+   ========================================== */
+html[data-theme="dark"] {
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.7);
+  --text-primary: #eef6fc;
+  --text-secondary: #c5eaeb;
+  --text-body: #f1fdff;
+  --text-end: rgba(167, 194, 194, 0.588);
+  --text-muted: rgba(167, 194, 194, 0.896);
+  --theme-color: rgba(181, 225, 222, 0.992);
+  --link-color: #bbe3ec;
+  --link-hover: #b5e0f5;
+  --divider-bg: rgba(255, 255, 255, 0.12);
+  --footer-border: rgba(255, 255, 255, 0.08);
+  --container-hover-bg: transparent;
+  --container-hover-shadow: none;
+  --toggle-btn-bg: rgba(255, 255, 255, 0.05);
+}
+/* ==========================================
+   选中的文字
+   ========================================== */
+/* 全站文字选中效果 */
+::selection {
+  background: rgba(42, 67, 76, 0.218);
+}
+
+::-moz-selection {
+  background: rgba(42, 67, 76, 0.218);
+}
+
+/* 深色模式 */
+[data-theme="dark"] ::selection {
+  background: rgba(184, 190, 210, 0.25);
+}
+
+/* 浅色模式 */
+[data-theme="light"] ::selection {
+  background: rgba(80, 120, 255, 0.25);
+  color: #111;
+}
+
+/* ==========================================
+   主题切换按钮样式与过渡
+   ========================================== */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; /* 确保内容绝对居中 */
+
+  /* ⚡ 关键改动：固定宽度，阻止随文字长度拉伸 */
+  min-width: 48px; /* 根据文字（LIGHT/DARK/AUTO）调整，建议 68px - 72px 左右 */
+  box-sizing: border-box;
+  position: relative; /* 为子元素的 absolute 绝对定位提供参照锚点 */
+
+  background: var(--toggle-btn-bg);
+  border: 1px solid var(--toggle-btn-border);
+  padding: 4px 5px;
+  border-radius: 20px;
+  color: rgba(110, 120, 126, 0.595);
+  font-size: 0.65rem;
+  cursor: pointer;
+
+  /* 1. 决不能用 all，明确指定要过渡的属性，避开 backdrop-filter */
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+
+  /* 2. WebKit 前缀必须在前 */
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  backdrop-filter: blur(var(--blur-size));
+
+  /* 3. 隔离子元素的 filter 图层，防止撕裂父级 backdrop 缓冲区 */
+  isolation: isolate;
+
+  user-select: none;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0);
+}
+
+.theme-content-wrapper {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+
+.theme-btn-inner {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition:
+    transform 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.theme-btn-inner.slide-out {
+  transform: translateX(30px);
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.theme-btn-inner.slide-in-prepare {
+  transform: translateX(-30px);
+  opacity: 0;
+  filter: blur(5px);
+}
+
+.theme-btn-inner.slide-in-active {
+  transform: translateX(0);
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* ==========================================
+   3. 页面布局与背景动效
+   ========================================== */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--page-bg-light);
+  background-size: 200% 200%;
+}
+
+/* 替换原有的 body::before */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--page-bg-dark);
+  background-size: 200% 200%;
+  pointer-events: none;
+  z-index: -3;
+  
+  /* 始终保持图层可见，通过遮罩控制显示区域 */
+  opacity: 1; 
+  
+  /* --- 核心：高级水墨软边缘扫过效果 --- */
+  /* 构建透明到黑色的柔和宽渐变带 */
+  -webkit-mask-image: linear-gradient(to bottom right, transparent 0%, transparent 40%, black 60%, black 100%);
+  mask-image: linear-gradient(to bottom right, transparent 0%, transparent 40%, black 60%, black 100%);
+  
+  /* 遮罩放大至屏幕的 3 倍，确保边缘足够宽泛 */
+  -webkit-mask-size: 300% 300%;
+  mask-size: 300% 300%;
+  
+  /* 浅色模式：默认将遮罩的 top-left (透明区域) 对准屏幕 */
+  -webkit-mask-position: 0% 0%;
+  mask-position: 0% 0%;
+  
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  
+  /* 1.5s 配合 cubic-bezier(0.25, 1, 0.3, 1) 产生前段发力、后段极其丝滑的流体阻尼感 */
+  transition: 
+    -webkit-mask-position 1.5s cubic-bezier(0.25, 1, 0.3, 1),
+    mask-position 1.5s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* 替换原有的深色模式 body::before */
+html[data-theme="dark"] body::before {
+  /* 触发深色时，将遮罩的 bottom-right (黑色不透明区域) 从右下角拉上来 */
+  /* 渐变带会斜向划过屏幕，完成柔和覆盖 */
+  -webkit-mask-position: 100% 100%;
+  mask-position: 100% 100%;
+}
+
+
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background: var(--layer-glow-light);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -2;
+  /* 添加这一行，时长与上方保持一致 */
+  transition: background 1.2s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+html[data-theme="dark"] body::after {
+  background: var(--layer-glow-dark);
+}
+
+/* ==========================================
+   主容器（桌面端完全透明 & 上下贴边）
+   ========================================== */
+.main-container {
+  width: 100vw;
+  max-width: 1700px;
+  min-width: 1024px;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: none;
+  margin: 0 auto;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: 0;
+  border: none;
+  padding: calc(var(--pad-top-desk) + 48px) var(--pad-side-desk) 0px
+    var(--pad-side-desk);
+  position: relative;
+  z-index: 1;
+  transition:
+    background 1.4s cubic-bezier(0.25, 1, 0.3, 1),
+    box-shadow 1s cubic-bezier(0.25, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior-y: contain;
+}
+
+.main-container::-webkit-scrollbar {
+  display: none;
+}
+/* ========================================== 
+   全局固定导航 (.nav-shell) - 居中定位 
+   ========================================== */
+
+.nav-shell {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 3px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  will-change: transform, opacity, filter, backdrop-filter;
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.35s ease,
+    -webkit-backdrop-filter 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* 滚动状态 */
+.nav-shell.is-scrolled {
+  background: rgba(202, 202, 202, 0.227);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 10px 30px -5px rgba(0, 0, 0, 0.07),
+    0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+/* 隐藏状态（保持水平居中偏移动效） */
+.nav-shell.is-hidden {
+  transform: translate(-50%, -24px) scale(0.96);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+/* 暗黑模式 */
+html[data-theme="dark"] .nav-shell {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size)); /* 已修正结尾多余的 ! 符号 */
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0);
+}
+
+html[data-theme="dark"] .nav-shell.is-scrolled {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================== 
+   菜单内容 & 链接
+   ========================================== */
+
+.nav-content {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 2px 0px;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  padding: 4px 12px;
+  border-radius: 14px;
+  margin: 0 0px;
+  transition:
+    color 0.25s,
+    background-color 0.3s;
+}
+
+.nav-link.active {
+  color: rgba(15, 15, 15, 0.896);
+}
+
+html[data-theme="dark"] .nav-link.active {
+  color: rgba(226, 235, 240, 0.726);
+}
+
+/* ========================================== 
+   激活指示器 
+   ========================================== */
+
+.nav-indicator {
+  position: absolute;
+  height: 90%;
+  top: 50.4%;
+  transform: translateY(-50%);
+  left: 0;
+  width: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-sizing: border-box;
+  background: var(--glass-bg-dark);
+  border-radius: 12px;
+  opacity: 0; /* 关键修改：默认隐藏，计算完位置后再显示 */
+  transition:
+    left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s ease,
+    background-color 0.3s ease;
+}
+
+html[data-theme="dark"] .nav-indicator {
+  background: rgba(255, 255, 255, 0.078);
+}
+
+/* ========================================== 
+   二级菜单 (.sub-nav-shell) - 调整为与一级样式完全一致 
+   ========================================== */
+
+.sub-nav-shell {
+  position: fixed;
+  top: 62px;
+  left: var(--sub-left);
+  width: var(--sub-width, 120px);
+  max-width: calc(100vw - 24px);
+  z-index: 99998;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(var(--blur-size)); /* 修改：与一级相符，改为 100% */
+  -webkit-backdrop-filter: blur(
+    var(--blur-size)
+  ); /* 修改：与一级相符，改为 100% */
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05); /* 修改：与一级默认阴影一致 */
+  border-radius: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.96);
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    left 0.5s cubic-bezier(0.25, 1, 0.35, 1),
+    width 0.4s cubic-bezier(0.25, 1, 0.35, 1),
+    top 0.3s ease,
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.25s ease;
+}
+
+.sub-nav-shell.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+html[data-theme="dark"] .sub-nav-shell {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border-color: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* 修改：与一级暗黑模式 border-color 一致 */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0); /* 修改：与一级暗黑模式 box-shadow 一致 */
+}
+
+.sub-nav-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 3px;
+  width: max-content;
+  white-space: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.sub-nav-content::-webkit-scrollbar {
+  display: none;
+}
+
+.sub-nav-link {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 5px 13px;
+  border-radius: 12px;
+  transition:
+    color 0.2s,
+    background-color 0.3s;
+  white-space: nowrap;
+}
+
+.sub-nav-link:hover,
+.sub-nav-link.active {
+  color: var(--text-primary);
+  background: rgba(
+    0,
+    0,
+    0,
+    0.07
+  ); /* 修改：与一级 .nav-indicator 亮色色值一致 */
+}
+
+html[data-theme="dark"] .sub-nav-link:hover,
+html[data-theme="dark"] .sub-nav-link.active {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.07
+  ); /* 修改：与一级 .nav-indicator 暗色色值一致 */
+}
+
+.sub-nav-measure {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  display: flex;
+  gap: 8px;
+  padding: 3px 4px;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   Toast 容器
+   ============================================================ */
+#toast-container {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  background: rgba(150, 150, 150, 0.07);
+  backdrop-filter: blur(var(--blur-size));
+  -webkit-backdrop-filter: blur(var(--blur-size));
+  border: 1px solid var(--tag-border-light);
+  color: var(--text-primary);
+  padding: 10px 15px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-15px);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.toast.show {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* ==========================================
+   分隔线与页面元素
+   ========================================== */
+.divider {
+  width: 45px;
+  height: 3px;
+  background: var(--divider-bg);
+  margin: 14px 0 24px 0;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 100%;
+  opacity: 1;
+  animation-delay: 0.05s;
+  view-transition-name: none;
+}
+
+.content-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.left-panel,
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.right-panel {
+  min-width: 0;
+  min-height: auto;
+  position: relative;
+  background: var(--right-bg);
+  border-radius: 16px;
+  padding: 24px 24px 0 24px;
+  border-left: 1px solid var(--glass-border);
+  margin-top: 36px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+  transition:
+    background 1.4s cubic-bezier(0.25, 1, 0.3, 1),
+    border-color 1.4s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* ============================================================
+   右侧头部提升层级
+   ============================================================ */
+.right-header {
+  position: relative; /* 开启相对定位 */
+  z-index: 20; /* 提升层级，确保高于 .stage-container(z-index: auto) 和滚动卡片 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+
+/* ==========================================
+   页脚
+   ========================================== */
+#footer-container {
+  z-index: 21;
+  margin-top: auto;
+
+  padding-top: 20px;
+  padding-bottom: 16px;
+  width: 100%;
+}
+
+#footer-container,
+.footer-note,
+.footer-note.desktop-footer {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  width: 100% !important;
+  text-align: left !important;
+}
+
+/* 修改后的页脚容器 */
+.footer-note {
+  padding-top: 18px;
+  font-size: 0.7rem;
+  color: var(--text-end);
+  /* 1. 必须移除 opacity: 0.7，释放子元素的 backdrop-filter 采样限制 */
+  /* opacity: 0.7; (已删除) */
+
+  letter-spacing: 0.2px;
+  border-top: none;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+  line-height: 1.2;
+}
+
+
+
+.footer-note a,
+.footer-note a:visited,
+.footer-note a:active {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-note a:hover {
+  text-decoration: underline;
+}
+
+.footer-note > div {
+  display: block !important;
+  text-align: left !important;
+}
+
+#footer-container,
+#footer-container * {
+  line-height: 1.2 !important;
+}
+
+
+/* ==========================================
+   移动端响应式静态优化 (<= 1024px)
+   ========================================== */
+@media (max-width: 1024px) {
+  /* 1. html 专供系统抓取小横条颜色（纯色底，不挂渐变） */
+  html {
+    background-color: #f2f3f7 !important;
+  }
+
+  html[data-theme="dark"] {
+    background-color: #15171c !important; /* 小米系统读取到这个深色，小横条切暗色 */
+  }
+
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+  }
+
+  /* 2. body 承载双层渐变，随页面长图完整拉伸，移除 fixed 彻底解决截断问题 */
+  /* 浅色模式手机：与桌面端统一的冷白青灰环境光 */
+body {
+
+  padding: 0px 5px;
+
+  min-height: 100dvh;
+
+  display: block;
+
+  align-items: flex-start;
+
+  justify-content: center;
+
+  animation: none !important;
+
+  background-image:
+
+    /* 左上：柔和的冷白光 */
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(246, 248, 250, 0.9),
+      transparent 40%
+    ),
+
+    /* 右下：淡青灰环境光 */
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(210, 220, 225, 0.35),
+      transparent 45%
+    ),
+
+    /* 左中：非常淡的青灰光 */
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(190, 210, 215, 0.18),
+      transparent 40%
+    ),
+
+    /* 右上：极淡的暖灰光 */
+    radial-gradient(
+      circle at 82% 25%,
+      rgba(220, 215, 195, 0.12),
+      transparent 38%
+    ),
+
+    /* 中上：白色反光 */
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(255, 255, 255, 0.72),
+      transparent 50%
+    ),
+
+    /* 底色 */
+    linear-gradient(
+      135deg,
+      #f3f5f6 0%,
+      #e9edef 50%,
+      #e4e8eb 100%
+    ) !important;
+
+  background-size: 100% 100% !important;
+
+  background-repeat: no-repeat !important;
+
+  background-attachment: scroll !important;
+}
+
+
+/* 深色模式手机：与桌面端统一的冷灰青调渐变 */
+
+html[data-theme="dark"] body {
+
+  background-image:
+
+    /* 左上：非常淡的青灰环境光 */
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(165, 195, 200, 0.085),
+      transparent 42%
+    ),
+
+    /* 右上：极弱的青灰光 */
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(130, 170, 175, 0.045),
+      transparent 44%
+    ),
+
+    /* 下方：冷灰青环境光 */
+    radial-gradient(
+      circle at 55% 80%,
+      rgba(155, 185, 188, 0.04),
+      transparent 48%
+    ),
+
+    /* 底色：与电脑端统一 */
+    linear-gradient(
+      135deg,
+      #090b0e 0%,
+      #12161b 50%,
+      #1b2026 100%
+    ) !important;
+
+  background-size: 100% 100% !important;
+
+  background-repeat: no-repeat !important;
+
+  background-attachment: scroll !important;
+}
+
+  /* 3. 彻底清空伪元素 */
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  .main-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    padding: 73px 20px 0px 20px;
+    overflow: visible;
+    height: auto;
+    min-height: 100dvh;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mouse-glow {
+    display: none !important;
+  }
+
+  /* 移动端菜单紧凑间距 */
+  .sub-nav-shell {
+    top: 55px;
+  }
+
+  .nav-shell {
+    top: 10px;
+    padding: 1.5px 0px;
+  }
+
+  .sub-nav-link {
+    padding: 4px 13px;
+  }
+
+  .nav-indicator {
+    bottom: 0px;
+  }
+
+  .nav-content {
+    gap: 7px;
+    padding: 2px 3px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .divider {
+    margin: 10px 0 18px 0;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .right-panel {
+    width: 100%;
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    border-left: none;
+    border-top: none;
+    padding: 24px 20px 0 24px;
+  }
+}
+
+/* ==========================================
+   跨页面 Transitions 动画
+   ========================================== */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s !important;
+}
+
+::view-transition-old(nav-indicator),
+::view-transition-new(nav-indicator) {
+  animation: none !important;
+}
+
+::view-transition-old(page-page-wrapper) {
+  animation: 0.4s cubic-bezier(0.25, 1, 0.3, 1) both page-exit;
+}
+
+::view-transition-new(page-page-wrapper) {
+  animation: 0.4s cubic-bezier(0.25, 1, 0.3, 1) both page-enter;
+}
+
+@keyframes page-exit {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.98);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(18px) scale(1.01);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
